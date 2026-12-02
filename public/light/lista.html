@@ -120,7 +120,7 @@ input:focus{border-color:var(--depth);outline:none}
     <div class="kick">Lotes de lançamento</div>
     <ul class="lots">
       <li class="lot" data-ate="2026-11-12T00:00:00-03:00"><div><b>1º lote</b><span>Encerrado em 11/11</span></div><strong>R$ 89,90</strong></li>
-      <li class="lot" data-ate="2026-12-01T00:00:00-03:00"><div><b>2º lote</b><span>Livro em produção</span></div><strong>R$ 99,90</strong></li>
+      <li class="lot" data-ate="2026-12-14T00:00:00-03:00"><div><b>2º lote</b><span>Até o lançamento, 13/12</span></div><strong>R$ 99,90</strong></li>
       <li class="lot" data-ate="2100-01-01T00:00:00-03:00"><div><b>Valor cheio</b><span>Quando o livro ficar pronto</span></div><strong>R$ 119,00</strong></li>
     </ul>
     <div class="ship">📦 <span>Entrega prevista: <b>dezembro de 2026</b></span></div>
@@ -129,7 +129,7 @@ input:focus{border-color:var(--depth);outline:none}
   <div class="card" id="card">
     <div id="formbox">
       <h2>Garanta o seu exemplar</h2>
-      <p class="sub" id="sub-preco">2º lote: R$ 99,90. O livro já está em produção, com entrega em dezembro.</p>
+      <p class="sub" id="sub-preco">2º lote: R$ 99,90 até o lançamento, em 13/12.</p>
       <form id="f" novalidate>
         <div>
           <label for="nome">Seu nome</label>
@@ -179,7 +179,7 @@ input:focus{border-color:var(--depth);outline:none}
       if(!achou&&agora<fim){l.classList.add('on');achou=true;
         var s=document.getElementById('sub-preco'),preco=l.querySelector('strong').textContent;
         if(i===0)s.textContent='Garanta o seu no 1º lote: '+preco+'.';
-        else if(i===1)s.textContent='2º lote: '+preco+'. O livro já está em produção, com entrega em dezembro.';
+        else if(i===1)s.textContent='2º lote: '+preco+' até o lançamento, em 13/12.';
         else s.textContent='Livro pronto: '+preco+'.';}
       else if(!achou){l.classList.add('past');}
       else if(!l.dataset.n&&!document.querySelector('.lot.next')){l.classList.add('next');l.dataset.n=1;
