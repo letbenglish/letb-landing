@@ -10,6 +10,7 @@ const nextConfig = {
       { source: '/light', destination: '/light/lista.html' },
       // QR do flyer impresso: mesma página, origem marcada como "Flyer" na planilha.
       { source: '/flyer', destination: '/light/lista.html' },
+      { source: '/caixa', destination: '/caixa/index.html' },
     ]
   },
   async redirects() {

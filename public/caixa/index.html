@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caixa do lançamento · Let B</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Caixa de vendas e entregas do lançamento de um livro devocional. Registra vendas no dia com nome e WhatsApp, gera o QR code PIX com o valor certo, marca a retirada dos livros já vendidos e mantém o estoque em dia. Funciona no celular, como um PDV simples de evento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,wght@9..144,100,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: caixa de evento, rápido e claro, com a cara da Let B
+   IDEA: o balcão da mesa de lançamento — placar de estoque no topo, gaveta de ações embaixo
+   PICTURE: o placar grande (disponível / entregues / arrecadado) e o QR do PIX
+   COLOUR and TYPE: preto da capa, amarelo-luz, creme do papel; Fraunces + DM Sans
+   LAYOUT: uma coluna para o celular, abas Retirada / Nova venda / Vendas */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2df,#141412);--card:light-dark(#ffffff,#1f1f1c);--ink:light-dark(#1e1e1e,#f4f2df);--mut:light-dark(#6b6858,#b3b09c);--line:light-dark(#dcd8c0,#34332d);--y:#ffba31;--o:#fc5e2d;--g:#4caa49;--b:#284684;--dk:#1e1e1e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--dk);color:#f4f2df;padding:20px 0 18px}
+.top .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.top h1{margin:0;font-size:28px;line-height:1.05}
+.top .sub{color:#c9c6b3;font-size:14px}
+.board{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;margin-top:16px}
+.tile{background:#2a2a27;border-radius:14px;padding:12px 14px}
+.tile.main{background:var(--y);color:var(--dk)}
+.tile .num{font-size:clamp(30px,8vw,44px);line-height:1}
+.tile .lb{font-size:13px;margin-top:4px;opacity:.85}
+.meter{height:8px;border-radius:8px;background:#3a3934;margin-top:14px;overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#c9c6b3;margin-top:8px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.status{font-size:13px;color:#c9c6b3;margin-top:8px}
+@media(max-width:480px){.board{grid-template-columns:1fr 1fr}.tile.main{grid-column:1/-1}}
+</style>
+<header class="top"><div class="wrap">
+  <div class="row"><h1>Caixa do lançamento</h1><span class="sub">Let There B Light</span></div>
+  <div class="board">
+    <div class="tile main"><div class="num"><span id="tDisp">–</span><small id="tTot" style="font-size:.42em;opacity:.6;margin-left:2px"></small></div><div class="lb">livros disponíveis para vender</div></div>
+    <div class="tile"><div class="num" id="tEnt">–</div><div class="lb">entregues</div></div>
+    <div class="tile"><div class="num" id="tArr">–</div><div class="lb">vendido hoje</div></div>
+  </div>
+  <div class="meter" id="meter"></div>
+  <div class="legend"><span><b style="background:var(--g)"></b>entregues</span><span><b style="background:var(--o)"></b>a entregar</span><span><b style="background:var(--y)"></b>disponíveis</span></div>
+  <div class="status" id="status">Conectando à planilha…</div>
+</div></header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px}
+.tabs a{flex:1;text-align:center;text-decoration:none;color:var(--ink);padding:11px 8px;border-radius:12px;font-weight:700;font-size:15px;min-height:44px}
+.tabs a[aria-current=page]{background:var(--dk);color:var(--y)}
+:root[data-theme=dark] .tabs a[aria-current=page]{background:var(--y);color:var(--dk)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs a[aria-current=page]{background:var(--y);color:var(--dk)}}
+section{display:none;padding:18px 0 60px}section.on{display:block}
+h2{font-size:26px;line-height:1.1;margin:4px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
+.field input,.field select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{min-height:48px;border:0;border-radius:12px;padding:10px 16px;font-weight:700;background:var(--dk);color:var(--y)}
+:root[data-theme=dark] .btn{background:var(--y);color:var(--dk)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--y);color:var(--dk)}}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.go{background:var(--g);color:#fff}
+.btn.wide{width:100%}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--dk)}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:22px;font-weight:700}
+.step output{font-family:'Fraunces',serif;font-size:30px;min-width:40px;text-align:center}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0}
+.total .num{font-size:38px}
+.note{font-size:13px;color:var(--mut)}
+.msg{margin-top:10px;font-size:14px;font-weight:700;min-height:20px}
+</style>
+
+<style>
+.search{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);margin-bottom:10px;font-size:16px}
+.filters{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.filters button{min-height:40px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);padding:6px 14px;font-weight:700;font-size:14px}
+.filters button[aria-pressed=true]{background:var(--dk);color:var(--y);border-color:var(--dk)}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.item .who{flex:1}
+.item .nm{font-weight:700;line-height:1.25}
+.item .meta{font-size:13px;color:var(--mut)}
+.item .q{font-family:'Fraunces',serif;font-size:22px;min-width:34px;text-align:center}
+.item.done{opacity:.6}
+.item.done .nm{text-decoration:line-through}
+.tick{min-height:44px;min-width:96px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:14px}
+.item.done .tick{background:var(--g);border-color:var(--g);color:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;background:var(--b);color:#fff;margin-left:4px;vertical-align:1px}
+.empty{padding:24px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:14px}
+.x{min-height:44px;min-width:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:700}
+</style>
+
+<nav class="tabs"><div class="wrap">
+  <a href="#retirada" data-t="retirada">Retirada</a>
+  <a href="#venda" data-t="venda">Nova venda</a>
+  <a href="#vendas" data-t="vendas">Vendas</a>
+</div></nav>
+
+<main class="wrap">
+<section id="retirada">
+  <h2>Quem já pagou e vem retirar</h2>
+  <input class="search" id="qPre" type="search" placeholder="Buscar pelo nome" autocomplete="off">
+  <div class="filters" id="fPre">
+    <button data-f="todos" aria-pressed="true">Todos</button>
+    <button data-f="pend" aria-pressed="false">A entregar</button>
+    <button data-f="ok" aria-pressed="false">Entregues</button>
+  </div>
+  <div class="list" id="lPre"></div>
+</section>
+
+<section id="venda">
+  <style>
+  .pixc{background:var(--dk);color:#f4f2df;border-radius:18px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+  .pixc .qr{width:180px;height:180px;background:#fff;border-radius:12px;padding:10px;border:0}
+  .pixc .qr svg{width:100%;height:100%;display:block}
+  .pixc .val{font-family:'Fraunces',serif;font-size:40px;line-height:1;color:var(--y)}
+  .pixc .note{color:#c9c6b3}
+  .pixc .step button{background:#2a2a27;border-color:#3a3934;color:#f4f2df}
+  .pixc .step output{color:#f4f2df}
+  .pixc .seg button{background:#2a2a27;border-color:#3a3934;color:#f4f2df;min-height:40px}
+  .pixc .seg button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--dk)}
+  .pixc .warn{background:#2a2a27;border-radius:10px;padding:10px 12px;font-size:14px;color:#f4f2df;margin-top:10px}
+  @media(max-width:480px){.pixc{grid-template-columns:1fr;justify-items:center;text-align:center}.pixc .qr{width:min(240px,72vw);height:min(240px,72vw)}}
+  .full{position:fixed;inset:0;z-index:30;background:#fff;color:#1e1e1e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+  .full .qr{width:min(86vw,62vh);height:min(86vw,62vh)}.full .qr svg{width:100%;height:100%}
+  .full .val{font-family:'Fraunces',serif;font-size:44px}
+  </style>
+  <h2>Nova venda</h2>
+  <div class="pixc">
+    <button class="qr" id="pixQr" type="button" aria-label="Mostrar o QR em tela cheia"></button>
+    <div>
+      <div class="seg" id="qrMode" style="margin-bottom:10px"><button type="button" aria-pressed="true">PIX</button><button type="button" aria-pressed="false">Crédito</button></div>
+      <div class="note" id="qrHint">PIX · aponte a câmera</div>
+      <div class="val" id="pixVal">–</div>
+      <div class="step" style="margin-top:12px"><button type="button" id="qMenos" aria-label="Menos um">−</button><output id="vQtd">1</output><button type="button" id="qMais" aria-label="Mais um">+</button><span class="note">livro(s)</span></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="pixFull" type="button" style="background:var(--y);color:var(--dk)">Tela cheia</button><button class="btn alt" id="pixCopy" type="button" style="color:#f4f2df;border-color:#3a3934">Copiar código</button></div>
+      <div class="msg" id="pixMsg" role="status"></div>
+    </div>
+  </div>
+  <form class="card" id="fVenda" autocomplete="off" style="margin-top:14px">
+    <label class="field"><span>Nome</span><input id="vNome" required placeholder="Nome de quem comprou"></label>
+    <label class="field"><span>WhatsApp</span><input id="vWhats" inputmode="tel" placeholder="(41) 99999-9999"></label>
+    <div class="two">
+      <label class="field"><span>Preço por livro (R$)</span><input id="vPreco" inputmode="decimal"></label>
+      <div class="field"><span>Total</span><div class="num" id="vTotal" style="font-size:30px;line-height:48px">–</div></div>
+    </div>
+    <div class="field"><span>Pagamento</span><div class="seg" id="vPag"><button type="button" aria-pressed="true">PIX</button><button type="button" aria-pressed="false">Crédito</button><button type="button" aria-pressed="false">Dinheiro</button></div></div>
+    <div class="field"><span>Livro</span><div class="seg" id="vEnt"><button type="button" aria-pressed="true">Levou agora</button><button type="button" aria-pressed="false">Entregar depois</button></div></div>
+    <button class="btn go wide" type="submit">Pagou? Registrar venda</button>
+    <div class="msg" id="vMsg" role="status"></div>
+  </form>
+  <div class="full" id="full" hidden><div class="qr" id="fullQr"></div><div class="val" id="fullVal"></div><div>50.348.258 Thomas Fischer</div><button class="btn" id="fullX" type="button">Fechar</button></div>
+</section>
+
+<section id="vendas">
+  <h2>Vendas do dia</h2>
+  <div class="card" style="margin-bottom:12px"><div class="two">
+    <div><div class="num" style="font-size:30px" id="sQtd">0</div><div class="note">livros vendidos hoje</div></div>
+    <div><div class="num" style="font-size:30px" id="sTot">R$ 0,00</div><div class="note" id="sPag">–</div></div>
+  </div></div>
+  <div class="list" id="lVen"></div>
+  <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+    <button class="btn alt" id="sair" type="button">Trocar PIN / vendedor</button>
+    <button class="btn alt" id="openCfg" type="button">Estoque e preço</button>
+  </div>
+  <div class="msg" id="eMsg" role="status"></div>
+  <form class="card" id="cfg" hidden style="margin-top:12px">
+    <div class="two">
+      <label class="field"><span>Estoque total (livros recebidos)</span><input id="cEst" inputmode="numeric"></label>
+      <label class="field"><span>Preço padrão (R$)</span><input id="cPreco" inputmode="decimal"></label>
+    </div>
+    <button class="btn wide" type="submit">Salvar</button>
+  </form>
+</section>
+</main>
+
+<div id="pinBox" hidden style="position:fixed;inset:0;z-index:40;background:#1e1e1e;color:#f4f2df;display:grid;place-items:center;padding:20px">
+  <form id="pinForm" style="width:100%;max-width:340px" autocomplete="off">
+    <h1 style="margin:0 0 6px;font-size:30px">Caixa do lançamento</h1>
+    <p style="margin:0 0 18px;color:#c9c6b3">Let There B Light · só para a equipe</p>
+    <label class="field"><span>Seu nome</span><input id="pinVend" placeholder="Quem está vendendo" style="background:#2a2a27;border-color:#3a3934;color:#f4f2df"></label>
+    <label class="field"><span>PIN</span><input id="pinIn" inputmode="numeric" type="password" required style="background:#2a2a27;border-color:#3a3934;color:#f4f2df;font-size:24px;letter-spacing:8px"></label>
+    <button class="btn wide" type="submit" style="background:#ffba31;color:#1e1e1e">Entrar</button>
+    <div class="msg" id="pinMsg" role="status" style="color:#ffba31"></div>
+  </form>
+</div>
+
+<div id="dlg" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:20">
+  <div class="card" style="max-width:360px;width:100%"><p id="dlgT" style="margin-top:0;font-weight:700"></p>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn alt" id="dlgN" type="button">Cancelar</button><button class="btn" id="dlgY" type="button" style="background:var(--o);color:#fff">Apagar</button></div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>'R$ '+(Number(n)||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const num=s=>Number(String(s??'').replace(/\./g,'').replace(',','.'))||0;
+let preReady=false,pre=[],ven=[],cfg={estoque:300,preco:99.9},fPre='todos',qtd=1,pag='PIX',entAgora=true;
+
+/* ---------- tabs ---------- */
+function route(){const t=(location.hash||'#venda').slice(1);const ok=['retirada','venda','vendas'].includes(t)?t:'venda';
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===ok));
+  document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.t===ok?'page':'false'));
+}
+addEventListener('hashchange',route);route();
+
+/* ---------- PIX ---------- */
+function tlv(id,v){return id+String(v.length).padStart(2,'0')+v}
+function crc16(s){let c=0xFFFF;for(const ch of new TextEncoder().encode(s)){c^=ch<<8;for(let i=0;i<8;i++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function pixPayload(v){const p=tlv('00','01')+tlv('01','12')+tlv('26',tlv('00','br.gov.bcb.pix')+tlv('01','50348258000151'))+tlv('52','0000')+tlv('53','986')+tlv('54',v.toFixed(2))+tlv('58','BR')+tlv('59','50.348.258 thomas fischer')+tlv('60','SAO PAULO')+tlv('62',tlv('05','***'))+'6304';return p+crc16(p)}
+let pixCode='';
+const CARD_LINK='https://link.infinitepay.io/thomas-fischer-341/VC1D-jKT7j6hA7n-99,90',CARD_VAL=99.9;
+function qrSvg(t){const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}
+function drawPix(v){$('pixMsg').textContent='';
+  if(!(v>0)){$('pixQr').innerHTML='';$('pixVal').textContent='–';pixCode='';return}
+  $('pixVal').textContent=brl(v);
+  const cred=pag==='Crédito';
+  if(cred&&Math.abs(v-CARD_VAL)>0.001){pixCode='';$('pixQr').innerHTML='';$('qrHint').textContent='Crédito · link da InfinitePay';
+    $('pixMsg').innerHTML='<div class="warn">O link pronto é de 1 livro (R$ 99,90). Para '+esc(brl(v))+', gere um link desse valor no app da InfinitePay e mande para a pessoa.</div>';return}
+  pixCode=cred?CARD_LINK:pixPayload(v);
+  $('qrHint').textContent=cred?'Crédito · aponte a câmera e pague no cartão':'PIX · aponte a câmera';
+  $('pixCopy').textContent=cred?'Copiar link':'Copiar código';
+  if(typeof qrcode!=='function'){$('pixMsg').textContent='Carregando o QR…';setTimeout(()=>drawPix(v),800);return}
+  const svg=qrSvg(pixCode);$('pixQr').innerHTML=svg;$('fullQr').innerHTML=svg;$('fullVal').textContent=brl(v)+(cred?' · crédito':' · PIX')}
+$('pixCopy').onclick=async()=>{try{await navigator.clipboard.writeText(pixCode);$('pixMsg').textContent='Código copiado.'}catch{$('pixMsg').textContent='Não deu para copiar aqui.'}};
+const openFull=()=>{if(pixCode)$('full').hidden=false};
+$('pixFull').onclick=openFull;$('pixQr').onclick=openFull;$('fullX').onclick=()=>$('full').hidden=true;$('full').onclick=e=>{if(e.target.id==='full')$('full').hidden=true};
+
+/* ---------- nova venda ---------- */
+function total(){const p=num($('vPreco').value);$('vTotal').textContent=brl(p*qtd);drawPix(p*qtd);return p*qtd}
+$('qMenos').onclick=()=>{qtd=Math.max(1,qtd-1);$('vQtd').textContent=qtd;total()};
+$('qMais').onclick=()=>{qtd=Math.min(20,qtd+1);$('vQtd').textContent=qtd;total()};
+$('vPreco').oninput=total;
+function seg(id,cb){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.textContent)})}
+function setPag(t){pag=t;['vPag','qrMode'].forEach(id=>$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===t)));total()}
+seg('vPag',setPag);seg('qrMode',setPag);seg('vEnt',t=>entAgora=t==='Levou agora');
+$('fVenda').onsubmit=e=>{e.preventDefault();const nome=$('vNome').value.trim();if(!nome){$('vMsg').textContent='Coloque o nome.';return}
+  const unit=num($('vPreco').value),t=unit*qtd;
+  const data={nome,whats:$('vWhats').value.trim(),qtd,unit,total:t,pagamento:pag,entregue:entAgora,criadoEm:Date.now()};
+  save(data)};
+async function save(data){const sb=$('fVenda').querySelector('[type=submit]');if(sb.disabled)return;sb.disabled=true;$('vMsg').textContent='Salvando…';
+  try{await call('venda',{dados:{...data,vendedor:VEND}});
+    $('fVenda').reset();qtd=1;$('vQtd').textContent=1;$('vPreco').value=Number(cfg.preco).toFixed(2).replace('.',',');total();
+    $('vMsg').textContent='Venda registrada: '+data.nome+', '+data.qtd+' livro(s).';window.scrollTo({top:0,behavior:'smooth'})}
+  catch(err){$('vMsg').textContent='Não salvou: '+(err&&err.message||'erro')}
+  finally{sb.disabled=false}}
+
+/* ---------- retirada ---------- */
+$('qPre').oninput=drawPre;
+$('fPre').querySelectorAll('button').forEach(b=>b.onclick=()=>{fPre=b.dataset.f;$('fPre').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawPre()});
+function drawPre(){const q=$('qPre').value.trim().toLowerCase();
+  let l=pre.filter(p=>!q||p.nome.toLowerCase().includes(q)).filter(p=>fPre==='todos'||(fPre==='ok'?p.entregue:!p.entregue));
+  l.sort((a,b)=>(a.entregue-b.entregue)||a.nome.localeCompare(b.nome,'pt'));
+  $('lPre').innerHTML=l.length?l.map(p=>`<div class="item${p.entregue?' done':''}"><div class="q">${esc(p.qtd)}</div><div class="who"><div class="nm">${esc(p.nome)}${p.entrega==='Envio'?'<span class="tag">Envio</span>':''}</div><div class="meta">${esc(p.whats||'')}${p.valor?' · '+brl(p.valor):''}</div></div><button class="tick" data-id="${esc(p.id)}">${p.entregue?'Entregue':'Entregar'}</button></div>`).join(''):`<div class="empty">${pre.length?'Ninguém com esse nome.':'A lista de quem já pagou ainda não foi carregada.'}</div>`;
+  $('lPre').querySelectorAll('.tick').forEach(b=>b.onclick=async()=>{const p=pre.find(x=>x.id===b.dataset.id);if(!p)return;b.disabled=true;b.textContent='…';
+    try{await call('entregarPre',{id:p.id,on:!p.entregue,dados:{nome:p.nome,qtd:p.qtd}})}catch(e){b.textContent='Erro'}b.disabled=false})}
+
+/* ---------- vendas ---------- */
+function drawVen(){const l=[...ven].sort((a,b)=>b.criadoEm-a.criadoEm);
+  const q=l.reduce((s,v)=>s+(+v.qtd||0),0),t=l.reduce((s,v)=>s+(+v.total||0),0);
+  const by={};l.forEach(v=>by[v.pagamento]=(by[v.pagamento]||0)+(+v.total||0));
+  $('sQtd').textContent=q;$('sTot').textContent=brl(t);$('sPag').textContent=Object.keys(by).length?Object.entries(by).map(([k,v])=>k+' '+brl(v)).join(' · '):'nenhuma venda ainda';
+  $('lVen').innerHTML=l.length?l.map(v=>{const h=new Date(v.criadoEm);return `<div class="item${v.entregue?'':' pend'}"><div class="q">${esc(v.qtd)}</div><div class="who"><div class="nm">${esc(v.nome)}</div><div class="meta">${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(v.pagamento)} · ${brl(v.total)}${v.whats?' · '+esc(v.whats):''}</div></div><button class="tick" data-e="${esc(v.id)}" style="${v.entregue?'background:var(--g);border-color:var(--g);color:#fff':''}">${v.entregue?'Entregue':'Entregar'}</button><button class="x" data-d="${esc(v.id)}" aria-label="Apagar venda">×</button></div>`}).join(''):'<div class="empty">As vendas do dia aparecem aqui.</div>';
+  $('lVen').querySelectorAll('[data-e]').forEach(b=>b.onclick=async()=>{const v=ven.find(x=>x.id===b.dataset.e);if(v){b.textContent='…';try{await call('entregarVenda',{id:v.id,on:!v.entregue})}catch{}}});
+  $('lVen').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const v=ven.find(x=>x.id===b.dataset.d);if(!v)return;
+    $('dlgT').textContent='Apagar a venda de '+v.nome+' ('+brl(v.total)+')?';$('dlg').hidden=false;
+    $('dlgY').onclick=async()=>{$('dlg').hidden=true;try{await call('apagarVenda',{id:v.id})}catch{}}})}
+$('dlgN').onclick=()=>$('dlg').hidden=true;
+$('openCfg').onclick=()=>{$('cfg').hidden=!$('cfg').hidden;$('cEst').value=cfg.estoque;$('cPreco').value=Number(cfg.preco).toFixed(2).replace('.',',')};
+$('cfg').onsubmit=async e=>{e.preventDefault();const n={estoque:Math.round(num($('cEst').value)),preco:num($('cPreco').value)};
+  try{await call('cfg',{dados:n});$('eMsg').textContent='Salvo.';$('cfg').hidden=true}catch(err){$('eMsg').textContent='Não salvou.'}};
+
+/* ---------- placar ---------- */
+function board(){const reservado=pre.reduce((s,p)=>s+(+p.qtd||0),0),entPre=pre.filter(p=>p.entregue).reduce((s,p)=>s+(+p.qtd||0),0);
+  const vend=ven.reduce((s,v)=>s+(+v.qtd||0),0),entVen=ven.filter(v=>v.entregue).reduce((s,v)=>s+(+v.qtd||0),0);
+  const est=+cfg.estoque||0,disp=est-reservado-vend,ent=entPre+entVen,aEnt=reservado+vend-ent;
+  $('tDisp').textContent=disp;$('tTot').textContent='/'+est;$('tEnt').textContent=ent;$('tArr').textContent=brl(ven.reduce((s,v)=>s+(+v.total||0),0)).replace(',00','');
+  const pc=x=>est?Math.max(0,x/est*100):0;
+  $('meter').innerHTML=`<i style="width:${pc(ent)}%;background:var(--g)"></i><i style="width:${pc(aEnt)}%;background:var(--o)"></i><i style="width:${pc(disp)}%;background:var(--y)"></i>`}
+function all(){board();drawPre();drawVen()}
+$('vPreco').value=Number(cfg.preco).toFixed(2).replace('.',',');total();all();
+
+/* ---------- dados (planilha via Apps Script) ---------- */
+const API='https://script.google.com/macros/s/AKfycbwOpO24hzFU8ksoCtrFWOxzmusr3FgKDfcYKyh9vPBrGJ9bZUeiOsJlX_qWPuVF-Gyu/exec';
+const ls={get(k){try{return localStorage.getItem(k)||''}catch{return ''}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let PIN=ls.get('caixa_pin'),VEND=ls.get('caixa_vend'),busy=0,last=0;
+async function call(acao,extra){busy++;try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({acao,pin:PIN,...extra})});const j=await r.json();
+  if(!j.ok){if(j.erro==='pin'){showPin('PIN incorreto.')}throw new Error(j.erro||'erro')}apply(j);return j}finally{busy--}}
+function apply(j){pre=j.pre||[];ven=j.vendas||[];cfg=j.cfg||cfg;preReady=true;last=Date.now();
+  if(!$('vNome').value&&document.activeElement!==$('vPreco'))$('vPreco').value=Number(cfg.preco).toFixed(2).replace('.',',');
+  total();all();const h=new Date();$('status').textContent='Atualizado às '+h.toLocaleTimeString('pt-BR')+(VEND?' · vendendo: '+VEND:'')}
+async function poll(){if(!PIN||busy||document.hidden)return;try{await call('estado')}catch(e){if(e.message!=='pin')$('status').textContent='Sem internet? Tentando de novo…'}}
+setInterval(poll,8000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+function showPin(msg){$('pinBox').hidden=false;$('pinMsg').textContent=msg||'';$('pinIn').value='';$('pinVend').value=VEND;setTimeout(()=>$('pinIn').focus(),50)}
+$('pinForm').onsubmit=async e=>{e.preventDefault();PIN=$('pinIn').value.trim();VEND=$('pinVend').value.trim();$('pinMsg').textContent='Entrando…';
+  try{await call('estado');ls.set('caixa_pin',PIN);ls.set('caixa_vend',VEND);$('pinBox').hidden=true}catch(err){if(err.message!=='pin')$('pinMsg').textContent='Não conectou. Confere a internet.'}};
+$('sair').onclick=()=>{PIN='';ls.set('caixa_pin','');showPin()};
+if(PIN)poll();else showPin();
+}
+</script>
+</body></html>
