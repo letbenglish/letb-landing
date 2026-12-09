@@ -115,13 +115,14 @@ export default function LetBLanding() {
         @media(max-width:900px){.g3{grid-template-columns:1fr!important}.g2{grid-template-columns:1fr!important}}
         @media(max-width:600px){.g4{grid-template-columns:1fr 1fr!important}}
         @media(max-width:450px){.g4{grid-template-columns:1fr!important}}
-        .hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(180deg,#1e1e1e 0%,#1e1e1e 38%,#1d2333 100%);position:relative;overflow:hidden;padding:128px 24px 200px}
+        .hero{min-height:100vh;display:flex;align-items:center;background:#f4f2df;position:relative;overflow:hidden;padding:128px 24px 200px}
         .hero-grid{max-width:1200px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:center;position:relative;z-index:1}
-        .hero-h1{color:#f4f2df;font-size:clamp(40px,4.4vw,62px);line-height:1.08;margin-bottom:22px;text-wrap:balance}
-        .hero-sub{color:rgba(244,242,223,.68);font-size:clamp(17px,1.4vw,19px);line-height:1.65;max-width:34em;margin-bottom:34px}
+        .hero-h1{color:#1e1e1e;font-size:clamp(40px,4.4vw,62px);line-height:1.08;margin-bottom:22px;text-wrap:balance}
+        .hero-sub{color:rgba(30,30,30,.72);font-size:clamp(17px,1.4vw,19px);line-height:1.65;max-width:34em;margin-bottom:34px}
         .hs-m{display:none}
-        .hero-cta{font-size:17px;padding:18px 32px}
-        .hero-proof{margin-top:18px;font-size:13px;line-height:1.5;color:#f4f2df;opacity:.45}
+        .hero-cta{font-size:17px;padding:18px 32px;border-radius:999px}
+        .hero-mark{background:linear-gradient(transparent 64%,rgba(252,94,45,.45) 64%,rgba(252,94,45,.45) 90%,transparent 90%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+        .hero-proof{margin-top:18px;font-size:13px;line-height:1.5;color:#1e1e1e;opacity:.6}
         .hero-visual{padding-top:40px}
         .also{display:flex;gap:18px;align-items:flex-start;padding:24px;border-radius:20px;background:rgba(30,30,30,.03);border:1px solid rgba(30,30,30,.06);color:#1e1e1e}
         @media(max-width:959px){
@@ -140,28 +141,28 @@ export default function LetBLanding() {
       `}</style>
 
       {/* ═══ NAV ═══ */}
-      <nav style={{ position:"fixed",top:0,left:0,right:0,zIndex:1000,padding:scrolled?"12px 24px":"20px 24px",background:scrolled?"rgba(30,30,30,.95)":"transparent",backdropFilter:scrolled?"blur(20px)":"none",transition:"all .3s ease" }}>
+      <nav style={{ position:"fixed",top:0,left:0,right:0,zIndex:1000,padding:scrolled?"12px 24px":"20px 24px",background:scrolled?"rgba(244,242,223,.95)":"transparent",borderBottom:scrolled?"1px solid rgba(30,30,30,.08)":"1px solid transparent",backdropFilter:scrolled?"blur(20px)":"none",transition:"all .3s ease" }}>
         <div style={{ maxWidth:1200,margin:"0 auto",display:"flex",justifyContent:"space-between",alignItems:"center" }}>
           <a href="#" style={{ display:"flex",alignItems:"center" }}>
             <LetBLogo height={40} />
           </a>
           <div className="dnav" style={{ display:"flex",gap:28,alignItems:"center" }}>
             {[["#metodo","Método"],["#niveis","Níveis"],["#experiencia","Experiência"],["#depoimentos","Histórias"]].map(([h,t])=>(
-              <a key={h} href={h} style={{ fontSize:15,fontWeight:500,color:"#f4f2df",opacity:.8,transition:"opacity .2s" }}>{t}</a>
+              <a key={h} href={h} style={{ fontSize:15,fontWeight:500,color:"#1e1e1e",opacity:.8,transition:"opacity .2s" }}>{t}</a>
             ))}
-            <a href={NIVELAMENTO} target="_blank" rel="noopener" className="bp" style={{ padding:"10px 22px",fontSize:14 }}>
+            <a href={NIVELAMENTO} target="_blank" rel="noopener" className="bp" style={{ padding:"10px 22px",fontSize:14,borderRadius:999 }}>
               Fazer Nivelamento
             </a>
           </div>
-          <button onClick={()=>setMenu(!menu)} className="mtog" style={{ display:"none",background:"none",border:"none",color:"#f4f2df",fontSize:28,cursor:"pointer" }}>
+          <button onClick={()=>setMenu(!menu)} className="mtog" style={{ display:"none",background:"none",border:"none",color:"#1e1e1e",fontSize:28,cursor:"pointer" }}>
             {menu?"✕":"☰"}
           </button>
         </div>
         <style>{`@media(max-width:768px){.dnav{display:none!important}.mtog{display:block!important}}`}</style>
         {menu && (
-          <div style={{ position:"absolute",top:"100%",left:0,right:0,background:"rgba(30,30,30,.98)",padding:24,display:"flex",flexDirection:"column",gap:20,backdropFilter:"blur(20px)",animation:"fadeUp .3s ease" }}>
+          <div style={{ position:"absolute",top:"100%",left:0,right:0,background:"rgba(244,242,223,.98)",borderBottom:"1px solid rgba(30,30,30,.08)",padding:24,display:"flex",flexDirection:"column",gap:20,backdropFilter:"blur(20px)",animation:"fadeUp .3s ease" }}>
             {[["#metodo","Método"],["#niveis","Níveis"],["#experiencia","Experiência"],["#depoimentos","Histórias"]].map(([h,t])=>(
-              <a key={h} href={h} style={{ color:"#f4f2df",fontSize:18 }} onClick={()=>setMenu(false)}>{t}</a>
+              <a key={h} href={h} style={{ color:"#1e1e1e",fontSize:18 }} onClick={()=>setMenu(false)}>{t}</a>
             ))}
             <a href={NIVELAMENTO} target="_blank" rel="noopener" className="bp" style={{ textAlign:"center",justifyContent:"center" }}>Fazer Nivelamento</a>
           </div>
@@ -175,10 +176,10 @@ export default function LetBLanding() {
         <div className="hero-grid">
           <div className="hero-copy">
             <div style={{ animation:"fadeUp 1s ease",marginBottom:22 }}>
-              <Badge text="Learning English Through the Bible" bg="rgba(255,186,49,.15)" color="#ffba31" />
+              <Badge text="Learning English Through the Bible" bg="#ffba31" color="#1e1e1e" />
             </div>
             <h1 className="hero-h1" style={{ animation:"fadeUp 1s ease .1s",animationFillMode:"both" }}>
-              Aprenda inglês com o texto que <span className="gt">mais importa pra você.</span>
+              Aprenda inglês com o texto que <span className="hero-mark">mais importa pra você.</span>
             </h1>
             <p className="hero-sub" style={{ animation:"fadeUp 1s ease .2s",animationFillMode:"both" }}>
               Toque nas palavras destacadas <span className="hs-d">ao lado</span><span className="hs-m">abaixo</span> e ouça. Assim é uma aula da Let B: texto bíblico de verdade, vocabulário com significado e conversa desde o primeiro dia.

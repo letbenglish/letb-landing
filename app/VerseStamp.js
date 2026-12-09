@@ -26,7 +26,7 @@ const Play = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="current
 function Bird({ className }) {
   return (
     <span className={`vs-bird ${className}`} aria-hidden="true">
-      <svg viewBox="0 0 48 20" fill="none" stroke="#ffba31" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 48 20" fill="none" stroke="#1e1e1e" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <g className="vs-wing"><path d="M2 12 C 9 4, 16 4, 24 12 C 32 4, 39 4, 46 12"/></g>
       </svg>
     </span>
@@ -83,6 +83,10 @@ export default function VerseStamp() {
       <Bird className="vs-b3" />
 
       <div className="vs-shadow">
+        {/* Selos oficiais "saindo" da borda do card, como no branding (slide 10) */}
+        <img className="vs-selo vs-s1" src="/brand/selo-pessoa-laranja.png" alt="" aria-hidden="true" />
+        <img className="vs-selo vs-s2" src="/brand/selo-talk-azul.png" alt="" aria-hidden="true" />
+        <img className="vs-selo vs-s3" src="/brand/selo-livros-verde.png" alt="" aria-hidden="true" />
         <div className="vs-stamp"><div className="vs-in">
           <p className="vs-ref">Matthew 6:26</p>
           <p className="vs-verse" lang="en">
@@ -126,7 +130,12 @@ export default function VerseStamp() {
 
       <style>{`
         .vs{position:relative;width:100%;max-width:520px;margin:0 auto}
-        .vs-shadow{position:relative;z-index:1;filter:drop-shadow(0 24px 48px rgba(0,0,0,.45)) drop-shadow(0 0 1px rgba(255,186,49,.25))}
+        .vs-shadow{position:relative;z-index:2;filter:drop-shadow(0 20px 36px rgba(30,30,30,.22))}
+        .vs-selo{position:absolute;z-index:2;height:auto;pointer-events:none;animation:vsSeloIn .7s cubic-bezier(.2,.9,.3,1.3) both}
+        .vs-s1{width:84px;top:-34px;right:-26px;--rot:8deg;animation-delay:.7s}
+        .vs-s2{width:70px;top:44%;left:-38px;--rot:-10deg;animation-delay:.85s}
+        .vs-s3{width:66px;bottom:-30px;right:44px;--rot:5deg;animation-delay:1s}
+        @keyframes vsSeloIn{from{opacity:0;transform:rotate(0deg) scale(.6)}to{opacity:1;transform:rotate(var(--rot)) scale(1)}}
         .vs-stamp{--r:7px;background:#1e1e1e;color:#f4f2df;padding:calc(var(--r) + 20px) calc(var(--r) + 18px);
           -webkit-mask:radial-gradient(50% 50%,#000 66%,#0000 68%) 0 0/calc(2*var(--r)) calc(2*var(--r)) round,linear-gradient(#000 0 0) 50%/calc(100% - 2*var(--r)) calc(100% - 2*var(--r)) no-repeat;
                   mask:radial-gradient(50% 50%,#000 66%,#0000 68%) 0 0/calc(2*var(--r)) calc(2*var(--r)) round,linear-gradient(#000 0 0) 50%/calc(100% - 2*var(--r)) calc(100% - 2*var(--r)) no-repeat}
@@ -144,15 +153,15 @@ export default function VerseStamp() {
         .vs-pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:24px;font-family:var(--fb);font-weight:600;font-size:15px;border:2px solid rgba(244,242,223,.6);background:none;color:#f4f2df;cursor:pointer;transition:background-color .2s,color .2s}
         .vs-pill:hover{background:#f4f2df;color:#1e1e1e}
         .vs-hint{font-size:14px;color:rgba(244,242,223,.6)}
-        .vs-card{position:relative;z-index:1;margin-top:16px;background:#f4f2df;color:#1e1e1e;border-radius:16px;padding:16px 20px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;min-height:112px;text-align:left}
+        .vs-card{position:relative;z-index:1;margin-top:16px;background:#fffdf4;border:1px solid rgba(30,30,30,.08);box-shadow:0 10px 30px rgba(30,30,30,.08);color:#1e1e1e;border-radius:16px;padding:16px 20px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;min-height:112px;text-align:left}
         .vs-en{font-family:var(--fd);font-size:30px;line-height:1.1}
         .vs-say{font-size:14px;opacity:.65}
         .vs-mean{grid-column:1/-1;font-size:16px;line-height:1.5;margin-top:4px}
         .vs-empty{grid-column:1/-1;font-size:16px;line-height:1.5;opacity:.7}
         .vs-round{width:48px;height:48px;border-radius:50%;border:0;background:#1e1e1e;color:#f4f2df;display:grid;place-items:center;cursor:pointer;transition:background-color .2s}
         .vs-round:hover{background:#fc5e2d}
-        .vs-more{display:inline-block;margin-top:14px;font-size:14px;color:rgba(244,242,223,.55);text-decoration:underline;text-decoration-color:rgba(244,242,223,.25);text-underline-offset:4px;transition:color .2s}
-        .vs-more:hover{color:#ffba31}
+        .vs-more{display:inline-block;margin-top:14px;font-size:14px;color:rgba(30,30,30,.65);text-decoration:underline;text-decoration-color:rgba(30,30,30,.25);text-underline-offset:4px;transition:color .2s}
+        .vs-more:hover{color:#fc5e2d}
 
         .vs-bird{position:absolute;z-index:0;pointer-events:none;opacity:.42;will-change:transform}
         .vs-bird svg{display:block;width:100%;height:auto;overflow:visible}
@@ -166,9 +175,9 @@ export default function VerseStamp() {
         @keyframes vsDrift1{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-10px)}}
         @keyframes vsDrift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,8px)}}
         @keyframes vsDrift3{0%,100%{transform:translate(0,0)}50%{transform:translate(-14px,-18px)}}
-        @media(max-width:959px){.vs-b3{right:2%;top:-48px;width:44px}.vs-b1{left:4%;top:-50px;width:54px}.vs-b2{top:-74px;left:28%}}
+        @media(max-width:959px){.vs-s2{display:none}.vs-s1{width:68px;top:-28px;right:-10px}.vs-s3{width:56px;right:28px;bottom:-24px}.vs-b3{right:2%;top:-48px;width:44px}.vs-b1{left:4%;top:-50px;width:54px}.vs-b2{top:-74px;left:28%}}
         @media(max-width:480px){.vs-stamp{--r:6px;padding:calc(var(--r) + 14px) calc(var(--r) + 12px)}.vs-in{padding:20px 16px 16px}.vs-verse{font-size:21px}.vs-en{font-size:26px}}
-        @media(prefers-reduced-motion:reduce){.vs-bird,.vs-wing{animation:none!important}.vs-w{transition:none}}
+        @media(prefers-reduced-motion:reduce){.vs-selo{animation:none!important;transform:rotate(var(--rot))}.vs-bird,.vs-wing{animation:none!important}.vs-w{transition:none}}
       `}</style>
     </div>
   );

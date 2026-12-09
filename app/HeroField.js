@@ -1,4 +1,4 @@
-// Fundo do hero: céu escuro, colinas arredondadas (como as montanhas do logo),
+// Fundo do hero (sobre o creme Clarity): colinas suaves em tons quentes,
 // plantação de trigo balançando e aves ao longe. Só transform/opacity nas animações.
 
 // PRNG com semente fixa: o SVG sai idêntico no servidor e no cliente
@@ -63,7 +63,7 @@ function Row({ cfg, className, color, stemOpacity }) {
 function Bird({ className }) {
   return (
     <span className={`vs-bird ${className}`} aria-hidden="true">
-      <svg viewBox="0 0 48 20" fill="none" stroke="#ffba31" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 48 20" fill="none" stroke="#1e1e1e" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <g className="vs-wing"><path d="M2 12 C 9 4, 16 4, 24 12 C 32 4, 39 4, 46 12"/></g>
       </svg>
     </span>
@@ -80,9 +80,9 @@ export default function HeroField() {
         <Bird className="hf-f4" />
       </div>
       <svg className="hf-svg" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice">
-        {/* colinas arredondadas, no espírito das montanhas do logo */}
-        <path d="M0 210 C 160 150, 300 150, 430 196 C 560 240, 640 170, 800 150 C 960 130, 1080 200, 1200 188 C 1320 176, 1390 150, 1440 156 L1440 320 L0 320Z" fill="#284684" fillOpacity=".38" />
-        <path d="M0 252 C 200 214, 380 222, 560 246 C 760 272, 900 222, 1100 226 C 1260 230, 1360 250, 1440 240 L1440 320 L0 320Z" fill="#284684" fillOpacity=".55" />
+        {/* colinas suaves em tons quentes */}
+        <path d="M0 210 C 160 150, 300 150, 430 196 C 560 240, 640 170, 800 150 C 960 130, 1080 200, 1200 188 C 1320 176, 1390 150, 1440 156 L1440 320 L0 320Z" fill="#ffba31" fillOpacity=".22" />
+        <path d="M0 252 C 200 214, 380 222, 560 246 C 760 272, 900 222, 1100 226 C 1260 230, 1360 250, 1440 240 L1440 320 L0 320Z" fill="#fc5e2d" fillOpacity=".14" />
         <Row className="hf-back" color="#fc5e2d" stemOpacity={0.5} cfg={{ seed: 7, count: 120, base: 330, minH: 70, maxH: 110, scale: 0.75 }} />
         <Row className="hf-mid" color="#ffba31" stemOpacity={0.6} cfg={{ seed: 21, count: 80, base: 340, minH: 110, maxH: 160, scale: 1 }} />
         <Row className="hf-front" color="#ffba31" stemOpacity={0.7} cfg={{ seed: 42, count: 46, base: 350, minH: 150, maxH: 210, scale: 1.35 }} />
