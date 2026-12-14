@@ -451,7 +451,7 @@ body{background:var(--clarity)}
   var $=function(id){return document.getElementById(id)};
   /* ---------- galeria ---------- */
   var F='/light/fotos/';
-  var G=[['01_principal_capa','Capa'],['02_frente_e_verso','Frente e verso'],['03_aberto_semana1','Abertura da semana 1'],['04_aberto_english_time','Página de atividades'],['05_kit_livro_selos_certificado','Livro, selos e certificado'],['06_cartela_de_selos','Cartela de selos'],['07_certificado','Certificado'],['08_estante','Na estante'],['09_mesa_cafe','No café da manhã']];
+  var G=[['01_principal_capa','Capa'],['02_frente_e_verso','Frente e verso'],['03_aberto_semana1','Abertura da semana 1'],['04_aberto_english_time','Página de atividades'],['06_cartela_de_selos','Cartela de selos'],['07_certificado','Certificado'],['08_estante','Na estante'],['09_mesa_cafe','No café da manhã']];
   var track=$('track'),thumbs=$('thumbs'),dots=$('dots'),cur=0;
   G.forEach(function(g,i){
     var f=document.createElement('figure');f.innerHTML='<img src="'+F+'g_'+g[0]+'.jpg" alt="'+g[1]+'"'+(i?' loading="lazy"':'')+'>';track.appendChild(f);
