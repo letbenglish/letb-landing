@@ -86,6 +86,7 @@ input.bad{border-color:#c23b12}
 .qr{width:240px;height:240px;margin:18px auto 0;padding:12px;background:#fff;border:2px solid var(--depth);border-radius:16px}
 .qr svg{width:100%;height:100%;display:block}
 .copy{margin-top:14px;background:var(--precious);color:var(--depth);font-weight:700;padding:14px 22px;border-radius:40px;width:100%}
+.warn{margin-top:18px;background:#fff4e0;border:2px solid var(--precious);border-radius:14px;padding:12px 14px;text-align:left;font-size:15px}
 .copy.ok{background:var(--growth);color:#fff}
 .steps{margin:20px 0 0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:12px;text-align:left}
 .steps li{counter-increment:s;display:flex;gap:12px;font-size:16px}
@@ -200,14 +201,23 @@ input.bad{border-color:#c23b12}
         <ol class="steps">
           <li><span>Abra o app do banco e escaneie o QR, ou cole o código copiado em <b>PIX copia e cola</b>.</span></li>
           <li><span>Confira o valor e pague.</span></li>
-          <li><span>Toque no botão verde e mande o comprovante. A gente confirma seu pedido por lá.</span></li>
+          <li><span>Toque no botão verde e mande o comprovante. <b>Seu pedido só é concluído com essa mensagem.</b></span></li>
         </ol>
         <a class="go green" id="waPix" href="#" target="_blank" rel="noopener">Já paguei · enviar comprovante</a>
       </div>
 
       <div id="cardBox" hidden>
-        <p style="margin-top:16px">Toque no botão abaixo: seu pedido vai pronto pro nosso WhatsApp e a gente te manda o link de pagamento no cartão com o valor certinho.</p>
-        <a class="go green" id="waCard" href="#" target="_blank" rel="noopener">Pedir link do cartão no WhatsApp</a>
+        <div class="warn"><b>Seu pedido ainda não foi concluído.</b> Ele só vale depois que você mandar a mensagem pra gente no WhatsApp.</div>
+        <div id="cardDirect" hidden>
+          <ol class="steps">
+            <li><span>Pague no cartão pelo link seguro da InfinitePay (abre em outra aba).</span></li>
+            <li><span>Volte aqui e toque no botão verde pra mandar seu pedido no WhatsApp.</span></li>
+          </ol>
+          <a class="go dark" id="cardLink" href="#" target="_blank" rel="noopener">Pagar no cartão</a>
+        </div>
+        <p id="cardAsk" style="margin-top:16px">Toque no botão verde: seu pedido vai pronto pro nosso WhatsApp e a gente te responde com o link do cartão no valor certinho.</p>
+        <a class="go green" id="waCard" href="#" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+        <p class="small">Sem essa mensagem, seu pedido fica parado.</p>
       </div>
 
       <div class="recap" id="recap"></div>
@@ -227,6 +237,7 @@ input.bad{border-color:#c23b12}
   var ENDPOINT='https://script.google.com/macros/s/AKfycbwOpO24hzFU8ksoCtrFWOxzmusr3FgKDfcYKyh9vPBrGJ9bZUeiOsJlX_qWPuVF-Gyu/exec';
   var PRECO_CHEIO=119.00, PRECO_PROMO=99.90, PROMO_ATE=new Date('2026-12-14T00:00:00-03:00');
   var FRETE_CURITIBA=15, FRETE_BRASIL=30; // Grande Curitiba = CEP 80000-000 a 83999-999
+  var CARD_LINKS={'134.00':'https://link.infinitepay.io/thomas-fischer-341/VC1D-4J9TgFovR6-134,00'}; // total → link da InfinitePay
   var PIX_CHAVE='50348258000151', PIX_NOME='50.348.258 thomas fischer', PIX_CIDADE='SAO PAULO';
 
   var $=function(id){return document.getElementById(id)};
@@ -293,12 +304,14 @@ input.bad{border-color:#c23b12}
 
     $('pNum').textContent='Pedido '+id;$('pVal').textContent=brl(c.total);$('recap').textContent=resumo.split('\n').slice(1).join('\n');
     var msgPix='Oi! Acabei de fazer meu pedido no site e paguei no PIX. Segue o comprovante 👇\n\n'+resumo;
-    var msgCard='Oi! Fiz meu pedido no site e quero pagar no cartão de crédito. Pode me mandar o link? 🙏\n\n'+resumo;
+    var cl=CARD_LINKS[c.total.toFixed(2)];
+    var msgCard=cl?'Oi! Fiz meu pedido no site e paguei no cartão pelo link. Segue meu pedido 👇\n\n'+resumo:'Oi! Fiz meu pedido no site e quero pagar no cartão de crédito. Pode me mandar o link? 🙏\n\n'+resumo;
+    $('cardDirect').hidden=!cl;$('cardAsk').hidden=!!cl;if(cl)$('cardLink').href=cl;
     $('waPix').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msgPix);
     $('waCard').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msgCard);
     if(pag==='PIX'){$('pixBox').hidden=false;$('cardBox').hidden=true;$('pTitle').textContent='Agora é só pagar';
       pedido.pix=pixPayload(c.total,id);try{var q=qrcode(0,'M');q.addData(pedido.pix);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});$('qr').hidden=false}catch(x){$('qr').hidden=true}}
-    else{$('pixBox').hidden=true;$('cardBox').hidden=false;$('pTitle').textContent='Falta só o link do cartão'}
+    else{$('pixBox').hidden=true;$('cardBox').hidden=false;$('pTitle').textContent='Falta 1 passo'}
     $('f').hidden=true;$('pay').hidden=false;$('card').scrollIntoView({behavior:'smooth',block:'start'})});
 
   $('copy').addEventListener('click',function(){var b=this,code=pedido&&pedido.pix;if(!code)return;
