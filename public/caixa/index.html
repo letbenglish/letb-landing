@@ -46,7 +46,7 @@ button{cursor:pointer}
   <div class="board">
     <div class="tile main"><div class="num"><span id="tDisp">–</span><small id="tTot" style="font-size:.42em;opacity:.6;margin-left:2px"></small></div><div class="lb">livros disponíveis para vender</div></div>
     <div class="tile"><div class="num" id="tEnt">–</div><div class="lb">entregues</div></div>
-    <div class="tile"><div class="num" id="tArr">–</div><div class="lb">vendido hoje</div></div>
+    <div class="tile"><div class="num" id="tArr">–</div><div class="lb">vendido no caixa</div></div>
   </div>
   <div class="meter" id="meter"></div>
   <div class="legend"><span><b style="background:var(--g)"></b>entregues</span><span><b style="background:var(--o)"></b>a entregar</span><span><b style="background:var(--y)"></b>disponíveis</span></div>
@@ -168,9 +168,13 @@ h2{font-size:26px;line-height:1.1;margin:4px 0 12px}
 </section>
 
 <section id="vendas">
-  <h2>Vendas do dia</h2>
+  <h2>Vendas</h2>
+  <div class="card" style="margin-bottom:12px;background:var(--dk);color:#f4f2df;border-color:var(--dk)"><div class="two">
+    <div><div class="num" style="font-size:38px;color:var(--y)" id="gQtd">0</div><div class="note" style="color:#c9c6b3">livros vendidos no total</div></div>
+    <div><div class="num" style="font-size:30px" id="gTot">R$ 0,00</div><div class="note" style="color:#c9c6b3" id="gSub">–</div></div>
+  </div></div>
   <div class="card" style="margin-bottom:12px"><div class="two">
-    <div><div class="num" style="font-size:30px" id="sQtd">0</div><div class="note">livros vendidos hoje</div></div>
+    <div><div class="num" style="font-size:30px" id="sQtd">0</div><div class="note">vendidos no caixa</div></div>
     <div><div class="num" style="font-size:30px" id="sTot">R$ 0,00</div><div class="note" id="sPag">–</div></div>
   </div></div>
   <div class="list" id="lVen"></div>
@@ -277,6 +281,8 @@ function drawPre(){const q=$('qPre').value.trim().toLowerCase();
 function drawVen(){const l=[...ven].sort((a,b)=>b.criadoEm-a.criadoEm);
   const q=l.reduce((s,v)=>s+(+v.qtd||0),0),t=l.reduce((s,v)=>s+(+v.total||0),0);
   const by={};l.forEach(v=>by[v.pagamento]=(by[v.pagamento]||0)+(+v.total||0));
+  const pq=pre.reduce((s,p)=>s+(+p.qtd||0),0),pv=pre.reduce((s,p)=>s+(typeof p.valor==='number'?p.valor:(Number(String(p.valor??'').replace(/[^\d,.-]/g,'').replace(/\./g,'').replace(',','.'))||0)),0);
+  $('gQtd').textContent=q+pq;$('gTot').textContent=brl(t+pv);$('gSub').textContent='Pré-venda e site: '+pq+' · Caixa: '+q;
   $('sQtd').textContent=q;$('sTot').textContent=brl(t);$('sPag').textContent=Object.keys(by).length?Object.entries(by).map(([k,v])=>k+' '+brl(v)).join(' · '):'nenhuma venda ainda';
   $('lVen').innerHTML=l.length?l.map(v=>{const h=new Date(v.criadoEm);return `<div class="item${v.entregue?'':' pend'}"><div class="q">${esc(v.qtd)}</div><div class="who"><div class="nm">${esc(v.nome)}</div><div class="meta">${String(h.getHours()).padStart(2,'0')}:${String(h.getMinutes()).padStart(2,'0')} · ${esc(v.pagamento)} · ${brl(v.total)}${v.whats?' · '+esc(v.whats):''}</div></div><button class="tick" data-e="${esc(v.id)}" style="${v.entregue?'background:var(--g);border-color:var(--g);color:#fff':''}">${v.entregue?'Entregue':'Entregar'}</button><button class="x" data-d="${esc(v.id)}" aria-label="Apagar venda">×</button></div>`}).join(''):'<div class="empty">As vendas do dia aparecem aqui.</div>';
   $('lVen').querySelectorAll('[data-e]').forEach(b=>b.onclick=async()=>{const v=ven.find(x=>x.id===b.dataset.e);if(v){b.textContent='…';try{await call('entregarVenda',{id:v.id,on:!v.entregue})}catch{}}});
