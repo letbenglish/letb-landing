@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Let There B Light · Volume 1 | Let B</title>
-<meta name="description" content="Devocional para pais e filhos aprenderem inglês com a Bíblia, em volta da mesa. Compre aqui: PIX na hora, entrega em todo o Brasil.">
+<meta name="description" content="Devocional para pais e filhos aprenderem inglês com a Bíblia, em volta da mesa. 30 encontros de 5 minutos, cartela de selos e certificado. Entrega em todo o Brasil.">
 <meta property="og:title" content="Let There B Light · Volume 1">
-<meta property="og:description" content="Inglês, Bíblia e a família à mesa. Compre o seu: PIX na hora, entrega em todo o Brasil.">
+<meta property="og:description" content="Inglês, Bíblia e a família à mesa. 30 encontros de 5 minutos, selos e certificado. Entrega em todo o Brasil.">
 <meta property="og:image" content="https://letbenglish.com/light/og-vol1.jpg">
+<link rel="icon" href="/favicon.ico">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
+
 :root{--depth:#1e1e1e;--lively:#fc5e2d;--precious:#ffba31;--clarity:#f4f2df;--growth:#4caa49;--connection:#284684;--line:#cfcbb4;--mut:#5b584b;
   --display:'DM Serif Display',Georgia,serif;--body:'DM Sans',system-ui,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -96,42 +98,241 @@ input.bad{border-color:#c23b12}
 .quote{margin-top:36px;font-family:var(--display);font-size:24px;line-height:1.25}
 .quote span{display:block;font-family:var(--body);font-size:14px;margin-top:10px;color:var(--mut)}
 .foot{margin-top:34px;text-align:center;font-size:13px;color:var(--mut)}
+
+/* ===== Visual do site oficial (letbenglish.com) ===== */
+body{background:var(--clarity)}
+.mx{max-width:1160px;margin:0 auto;padding:0 20px}
+.nav{position:sticky;top:0;z-index:20;background:rgba(244,242,223,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(30,30,30,.08)}
+.nav .mx{display:flex;justify-content:space-between;align-items:center;height:68px}
+.nav img{height:34px;display:block}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 30px;border-radius:999px;background:var(--lively);color:var(--clarity);font-weight:700;font-size:17px;text-decoration:none;border:0;transition:transform .25s ease,box-shadow .25s ease,background .25s}
+.pill:hover{background:#e5502a;transform:translateY(-2px);box-shadow:0 8px 30px rgba(252,94,45,.3)}
+.pill.sm{padding:10px 20px;font-size:14px}
+.pill.ghost{background:transparent;color:var(--depth);border:2px solid rgba(30,30,30,.18)}
+.pill.ghost:hover{border-color:var(--depth);box-shadow:none}
+.badge{display:inline-block;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;background:var(--precious);color:var(--depth)}
+.mark{background:linear-gradient(transparent 64%,rgba(252,94,45,.45) 64%,rgba(252,94,45,.45) 90%,transparent 90%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hand{font-family:'Caveat',cursive;font-weight:600}
+
+/* hero: galeria + compra */
+.prod{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:start;padding-top:36px;padding-bottom:70px}
+.gal{display:grid;grid-template-columns:76px 1fr;gap:14px;position:sticky;top:88px}
+.thumbs{display:flex;flex-direction:column;gap:10px;max-height:620px;overflow:auto;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{padding:0;border:2px solid rgba(30,30,30,.12);border-radius:12px;overflow:hidden;background:#fff;width:76px;height:76px;flex-shrink:0;transition:border-color .2s}
+.thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button[aria-current=true]{border-color:var(--lively)}
+.stage{position:relative;background:#fff;border-radius:24px;border:1px solid rgba(30,30,30,.08);overflow:hidden;aspect-ratio:4/5}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;place-items:center}
+.track img{width:100%;height:100%;object-fit:contain;display:block}
+.track img.cover{object-fit:cover}
+.navb{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(244,242,223,.92);color:var(--depth);font-size:22px;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.navb.prev{left:12px}.navb.next{right:12px}
+.cap{position:absolute;left:14px;bottom:14px;background:rgba(30,30,30,.78);color:var(--clarity);font-size:13px;font-weight:600;padding:6px 12px;border-radius:20px}
+.dots{display:none;justify-content:center;gap:6px;margin-top:12px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(30,30,30,.2)}
+.dots i.on{background:var(--lively);width:20px;border-radius:4px}
+
+.buy h1{font-size:clamp(42px,5vw,64px);line-height:1;margin-top:16px}
+.buy .vol{font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--connection);margin-top:12px}
+.buy .lede{font-size:19px;line-height:1.6;color:rgba(30,30,30,.78);margin-top:18px;max-width:30em}
+.price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:26px}
+.price .now{font-family:var(--display);font-size:46px;line-height:1}
+.price .was{font-size:18px;color:var(--mut);text-decoration:line-through}
+.price .tag{font-size:12px;font-weight:700;background:var(--lively);color:#fff;border-radius:20px;padding:5px 11px}
+.price-note{font-size:14px;color:var(--mut);margin-top:6px}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:10px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.ticks li::before{content:"";flex-shrink:0;width:22px;height:22px;border-radius:50%;margin-top:1px;background:var(--growth) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/13px no-repeat}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.proof{font-size:13px;color:var(--mut);margin-top:14px}
+.ship{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid rgba(30,30,30,.1);font-size:14px;color:var(--mut)}
+.ship b{color:var(--depth)}
+
+/* seções */
+.sec-pad{padding:90px 0}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(34px,4vw,50px);line-height:1.08;margin-top:14px}
+.sec-head p{font-size:18px;color:rgba(30,30,30,.72);margin-top:14px;line-height:1.6}
+.dark{background:var(--depth);color:var(--clarity)}
+.dark .sec-head p{color:rgba(244,242,223,.72)}
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.kit .it{background:#fff;border-radius:24px;overflow:hidden;border:1px solid rgba(30,30,30,.08);transition:transform .3s,box-shadow .3s}
+.kit .it:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,0,0,.1)}
+.kit .it img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.kit .it div{padding:20px 22px 24px}
+.kit h3{font-size:26px}
+.kit p{color:rgba(30,30,30,.72);margin-top:8px;font-size:16px}
+.steps5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.st{border-radius:22px;padding:24px 20px;background:rgba(244,242,223,.06);border:1px solid rgba(244,242,223,.12)}
+.st img{width:54px;height:auto;display:block}
+.st b{display:block;font-family:var(--display);font-weight:400;font-size:24px;margin-top:16px}
+.st span{display:block;color:rgba(244,242,223,.7);font-size:15px;margin-top:6px}
+.min{display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-size:15px;color:rgba(244,242,223,.8)}
+.min b{font-family:var(--display);font-weight:400;font-size:40px;color:var(--precious);white-space:nowrap}
+
+/* amostra do prólogo */
+.tabs{display:inline-flex;background:rgba(30,30,30,.06);border-radius:999px;padding:5px;gap:4px}
+.tabs button{border-radius:999px;padding:10px 20px;font-weight:700;font-size:15px;background:transparent}
+.tabs button[aria-selected=true]{background:var(--depth);color:var(--clarity)}
+.pages{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 0 10px;scrollbar-width:thin}
+.pages img{flex:0 0 auto;width:min(420px,78vw);aspect-ratio:867/1084;border-radius:6px;box-shadow:0 14px 40px rgba(30,30,30,.16);scroll-snap-align:start;background:#fff;cursor:zoom-in}
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(30,30,30,.92);display:grid;place-items:center;padding:16px}
+.zoom img{max-width:100%;max-height:100%;border-radius:6px}
+.zoom button{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;background:var(--clarity);font-size:22px}
+
+/* checkout */
+.co{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.co .card{margin-top:0}
+.co-side h2{font-size:clamp(34px,4vw,50px);line-height:1.08;margin-top:14px}
+.co-side p{font-size:18px;color:rgba(30,30,30,.72);margin-top:14px;line-height:1.6}
+.co-side .sel{display:flex;gap:10px;margin-top:30px}
+.co-side .sel img{width:62px;transform:rotate(-6deg)}
+.co-side .sel img:nth-child(2){transform:rotate(5deg)}
+.faq{margin-top:34px;border-top:1px solid rgba(30,30,30,.12)}
+.faq details{border-bottom:1px solid rgba(30,30,30,.12);padding:16px 0}
+.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--lively)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:10px;font-size:16px;color:rgba(30,30,30,.75)}
+.quote-b{text-align:center;max-width:760px;margin:0 auto}
+.quote-b p{font-family:var(--display);font-size:clamp(26px,3.2vw,38px);line-height:1.25}
+.quote-b span{display:block;margin-top:16px;font-size:15px;color:var(--mut)}
+.foot2{padding:40px 0 110px;text-align:center;font-size:14px;color:var(--mut)}
+.foot2 img{height:30px;margin:0 auto 12px;display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--depth);color:var(--clarity);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .3s}
+.bar.on{transform:none}
+.bar b{font-family:var(--display);font-weight:400;font-size:24px;display:block;line-height:1}
+.bar span{font-size:12px;color:#c9c6b3}
+
+@media(max-width:960px){
+  .prod{grid-template-columns:1fr;gap:28px;padding-top:16px;padding-bottom:50px}
+  .gal{grid-template-columns:1fr;position:static}
+  .thumbs{display:none}
+  .dots{display:flex}
+  .navb{display:none}
+  .stage{border-radius:20px}
+  .kit{grid-template-columns:1fr}
+  .steps5{grid-template-columns:1fr 1fr}
+  .co{grid-template-columns:1fr;gap:30px}
+  .bar{display:flex}
+  .sec-pad{padding:66px 0}
+}
+@media(max-width:480px){.steps5{grid-template-columns:1fr 1fr}.st{padding:18px 16px}.st b{font-size:20px}.buy h1{font-size:44px}.cta-row .pill{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="night">
-  <div class="in">
-    <div class="top"><img src="/brand/logo-lockup.png" alt="Let B"><div class="kick">Pais &amp; Filhos</div></div>
-    <div class="hero">
-      <div class="kick">Volume 1 · In the Beginning</div>
-      <h1>Inglês, Bíblia e a família à mesa.</h1>
-      <div class="hand">Let There B Light</div>
-      <div class="photo"><img src="/light/mesa-vol1.jpg" alt="O livro Let There B Light sobre a mesa do café da manhã"></div>
+<header class="nav"><div class="mx">
+  <a href="/" aria-label="Let B · página inicial"><img src="/brand/logo-lockup.png" alt="Let B"></a>
+  <a href="#comprar" class="pill sm">Comprar</a>
+</div></header>
+
+<main>
+<section class="mx prod">
+  <div>
+    <div class="gal">
+      <div class="thumbs" id="thumbs" role="tablist" aria-label="Fotos do livro"></div>
+      <div>
+        <div class="stage">
+          <div class="track" id="track" tabindex="0" aria-label="Galeria de fotos, arraste para os lados"></div>
+          <button class="navb prev" id="gPrev" type="button" aria-label="Foto anterior">‹</button>
+          <button class="navb next" id="gNext" type="button" aria-label="Próxima foto">›</button>
+          <div class="cap" id="gCap"></div>
+        </div>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+      </div>
     </div>
   </div>
-</div>
 
-<div class="wrap">
-  <div class="pricebar">
-    <div>
-      <div class="now" id="pNow">R$ 119,00</div>
-      <div class="note" id="pNote">Livro + cartela de selos + certificado</div>
+  <div class="buy">
+    <span class="badge">Devocional para pais e filhos</span>
+    <h1>Let There B Light</h1>
+    <div class="vol">Volume 1 · In the Beginning</div>
+    <p class="lede">Inglês, Bíblia e a família <span class="mark">em volta da mesa.</span> São 30 encontros de 5 minutos em Gênesis, pra fazer com crianças de 0 a 7 anos. E você não precisa falar inglês.</p>
+    <div class="price">
+      <span class="now" id="pNow">R$ 119,00</span>
+      <span id="pPromo" hidden><span class="was">R$ 119,00</span> <span class="tag">Preço de lançamento</span></span>
     </div>
-    <div style="text-align:right" id="pPromo" hidden>
-      <div class="tag">Preço de lançamento</div>
-      <div class="was" style="margin-top:6px">R$ 119,00</div>
+    <div class="price-note" id="pNote">Livro + cartela de selos + certificado</div>
+    <ul class="ticks">
+      <li>6 semanas, da primeira luz até a pomba de Noé</li>
+      <li>Instruções em português e áudio de cada frase no QR code</li>
+      <li>Cartela de selos e certificado de conclusão</li>
+      <li>108 páginas coloridas, espiral que abre reto na mesa</li>
+    </ul>
+    <div class="cta-row">
+      <a href="#comprar" class="pill">Comprar o meu</a>
+      <a href="#amostra" class="pill ghost">Ler o começo</a>
+    </div>
+    <div class="ship"><span><b>PIX</b> na hora ou <b>cartão</b></span><span><b>Entrega</b> em todo o Brasil</span><span><b>Retirada</b> grátis em Curitiba</span></div>
+  </div>
+</section>
+
+<section class="sec-pad" style="background:#fff">
+  <div class="mx">
+    <div class="sec-head">
+      <span class="badge" style="background:var(--growth);color:#fff">O que vem na caixa</span>
+      <h2>Um livro pra usar, colar e <span class="mark">pendurar na geladeira.</span></h2>
+    </div>
+    <div class="kit">
+      <div class="it"><img src="/light/fotos/g_03_aberto_semana1.jpg" alt="Livro aberto na abertura da semana 1" loading="lazy" class="cover"><div><h3>30 encontros</h3><p>História da Bíblia, Jesus dentro dela, palavras novas, missão e oração. Cada encontro leva de 5 a 10 minutos.</p></div></div>
+      <div class="it"><img src="/light/fotos/g_06_cartela_de_selos.jpg" alt="Cartela de selos adesivos" loading="lazy"><div><h3>Cartela de selos</h3><p>Terminou o encontro, ganhou um selo. A criança mesma cola na cartela e vê o caminho crescer.</p></div></div>
+      <div class="it"><img src="/light/fotos/g_07_certificado.jpg" alt="Certificado de conclusão" loading="lazy"><div><h3>Certificado</h3><p>No fim das 6 semanas, um certificado com o nome da criança. É pra ir direto pra porta da geladeira.</p></div></div>
     </div>
   </div>
+</section>
 
-  <p class="lead">Um devocional pra família fazer junto, aprendendo inglês com Gênesis. São <b>30 encontros</b> de 5 a 10 minutos em 6 semanas, pra crianças de <b>0 a 7 anos</b>.</p>
-  <ul class="perks">
-    <li>Você não precisa falar inglês: instruções em português e áudio de toda frase no QR code</li>
-    <li>Cartela de selos pra criança colar a cada encontro</li>
-    <li>Certificado de geladeira no fim do volume</li>
-    <li>108 páginas coloridas, com espiral que abre reto na mesa</li>
-  </ul>
+<section class="sec-pad dark">
+  <div class="mx">
+    <div class="sec-head">
+      <span class="badge">Como é um encontro</span>
+      <h2>Cinco passos. Uma mesa. Todo mundo junto.</h2>
+      <p>No café da manhã ou antes de dormir. Você lê, a criança participa, e o inglês entra do jeito que criança aprende: ouvindo, repetindo e brincando.</p>
+    </div>
+    <div class="steps5">
+      <div class="st"><img src="/light/fotos/selo-livros-verde.png" alt=""><b>A história</b><span>Um trecho de Gênesis, contado pra criança.</span></div>
+      <div class="st"><img src="/light/fotos/selo-farol-verde.png" alt=""><b>Jesus na história</b><span>Onde Ele aparece no que vocês leram.</span></div>
+      <div class="st"><img src="/light/fotos/selo-smile-azul.png" alt=""><b>Palavras novas</b><span>Inglês com áudio no QR code. Ninguém precisa saber pronunciar.</span></div>
+      <div class="st"><img src="/light/fotos/selo-estrela-laranja.png" alt=""><b>Missão</b><span>Uma atividade curta, em 3 versões por idade.</span></div>
+      <div class="st"><img src="/light/fotos/selo-coracao-amarelo.png" alt=""><b>Oração</b><span>Pra fechar o dia juntos.</span></div>
+    </div>
+    <div class="min"><b>5 a 10</b> minutos por dia · 5 dias por semana · 6 semanas</div>
+  </div>
+</section>
 
-  <div class="card" id="card">
+<section class="sec-pad" id="amostra">
+  <div class="mx">
+    <div class="sec-head">
+      <span class="badge" style="background:var(--connection);color:#fff">Amostra grátis</span>
+      <h2>Leia o prólogo: <span class="mark">em volta da mesa.</span></h2>
+      <p>Por que este livro existe, contado do começo. O livro é bilíngue: escolha o idioma e arraste as páginas.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Idioma da amostra">
+      <button role="tab" aria-selected="true" data-l="pt" type="button">Português</button>
+      <button role="tab" aria-selected="false" data-l="en" type="button">English</button>
+    </div>
+    <div class="pages" id="pages"></div>
+  </div>
+</section>
+
+<section class="sec-pad" id="comprar" style="background:#fff;scroll-margin-top:60px">
+  <div class="mx co">
+    <div class="co-side">
+      <span class="badge">Garanta o seu</span>
+      <h2>Faça seu pedido em <span class="mark">2 minutos.</span></h2>
+      <p>Escolha a quantidade, diga onde entregar e pague no PIX ali mesmo. Se preferir, pague no cartão pelo link seguro da InfinitePay.</p>
+      <div class="sel"><img src="/light/fotos/selo-coracao-amarelo.png" alt=""><img src="/light/fotos/selo-estrela-laranja.png" alt=""><img src="/light/fotos/selo-smile-azul.png" alt=""></div>
+      <div class="faq">
+        <details><summary>Preciso saber inglês?</summary><p>Não. Todas as instruções estão em português, e cada palavra e frase em inglês tem áudio no QR code. Você aprende junto com a criança.</p></details>
+        <details><summary>Pra qual idade é?</summary><p>Pra crianças de 0 a 7 anos. As missões vêm em 3 versões por idade, então dá pra fazer com irmãos de idades diferentes na mesma mesa.</p></details>
+        <details><summary>Quanto custa o frete?</summary><p>R$ 15 pra Curitiba e região metropolitana, R$ 30 pro resto do Brasil. Retirada em Curitiba é grátis: a gente combina pelo WhatsApp.</p></details>
+        <details><summary>Como sei que meu pedido foi confirmado?</summary><p>Depois de pagar, você toca no botão verde e manda a mensagem no WhatsApp. A gente confere o pagamento e responde por lá.</p></details>
+      </div>
+    </div>
+<div class="card" id="card">
     <!-- PASSO 1: pedido -->
     <form id="f" novalidate>
       <h2>Faça seu pedido</h2>
@@ -224,12 +425,60 @@ input.bad{border-color:#c23b12}
       <button class="back" id="voltar" type="button">Corrigir meus dados</button>
     </div>
   </div>
+  </div>
+</section>
 
-  <p class="quote">“Este livro não foi feito pra você entregar na mão do seu filho. Foi feito pra você sentar junto.”<span>Thomas Fischer Fontes, professor e fundador da Let B</span></p>
-  <p class="foot">Let B · Learning English Through the Bible · letbenglish.com<br>Dúvidas? <a href="https://wa.me/5541998167303" style="color:inherit">(41) 99816-7303</a></p>
-</div>
+<section class="sec-pad">
+  <div class="mx quote-b">
+    <p>“Este livro não foi feito pra você entregar na mão do seu filho. Foi feito pra você sentar junto.”</p>
+    <span>Thomas Fischer Fontes, professor e fundador da Let B</span>
+  </div>
+</section>
+</main>
+
+<footer class="foot2 mx">
+  <img src="/brand/logo-lockup.png" alt="Let B">
+  Learning English Through the Bible · <a href="/" style="color:inherit">letbenglish.com</a><br>
+  Dúvidas? <a href="https://wa.me/5541998167303" style="color:inherit">(41) 99816-7303</a>
+</footer>
+
+<div class="bar" id="bar"><div><b id="barP">R$ 119,00</b><span>Livro + selos + certificado</span></div><a href="#comprar" class="pill sm">Comprar</a></div>
+<div class="zoom" id="zoom" hidden><img id="zoomImg" alt=""><button type="button" id="zoomX" aria-label="Fechar">✕</button></div>
 
 <script src="/light/qrcode.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  /* ---------- galeria ---------- */
+  var F='/light/fotos/';
+  var G=[['01_principal_capa','Capa'],['02_frente_e_verso','Frente e verso'],['03_aberto_semana1','Abertura da semana 1'],['04_aberto_english_time','Página de atividades'],['05_kit_livro_selos_certificado','Livro, selos e certificado'],['06_cartela_de_selos','Cartela de selos'],['07_certificado','Certificado'],['08_estante','Na estante'],['09_mesa_cafe','No café da manhã']];
+  var track=$('track'),thumbs=$('thumbs'),dots=$('dots'),cur=0;
+  G.forEach(function(g,i){
+    var f=document.createElement('figure');f.innerHTML='<img src="'+F+'g_'+g[0]+'.jpg" alt="'+g[1]+'"'+(i?' loading="lazy"':'')+'>';track.appendChild(f);
+    var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',g[1]);b.innerHTML='<img src="'+F+'t_'+g[0]+'.jpg" alt="">';b.onclick=function(){go(i)};thumbs.appendChild(b);
+    dots.appendChild(document.createElement('i'));
+  });
+  function mark(i){cur=i;[].forEach.call(thumbs.children,function(b,k){b.setAttribute('aria-current',k===i)});[].forEach.call(dots.children,function(d,k){d.className=k===i?'on':''});$('gCap').textContent=G[i][1]}
+  function go(i){i=(i+G.length)%G.length;track.scrollTo({left:i*track.clientWidth,behavior:'smooth'});mark(i)}
+  var t;track.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){mark(Math.round(track.scrollLeft/track.clientWidth))},60)});
+  $('gPrev').onclick=function(){go(cur-1)};$('gNext').onclick=function(){go(cur+1)};
+  track.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+  mark(0);
+
+  /* ---------- amostra do prólogo ---------- */
+  function pages(l){$('pages').innerHTML=[1,2,3].map(function(n){return '<img src="'+F+'pr_'+l+n+'.jpg" alt="'+(l==='pt'?'Prólogo, página ':'Prologue, page ')+n+'" loading="lazy">'}).join('');
+    [].forEach.call($('pages').querySelectorAll('img'),function(im){im.onclick=function(){$('zoomImg').src=im.src;$('zoomImg').alt=im.alt;$('zoom').hidden=false}})}
+  [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('.tabs button'),function(x){x.setAttribute('aria-selected',x===b)});pages(b.dataset.l);if(window.va)window.va('event',{name:'light_amostra',data:{l:b.dataset.l}})}});
+  pages('pt');
+  $('zoomX').onclick=function(){$('zoom').hidden=true};$('zoom').onclick=function(e){if(e.target.id==='zoom')$('zoom').hidden=true};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')$('zoom').hidden=true});
+
+  /* ---------- barra de compra no celular ---------- */
+  var bar=$('bar'),co=$('comprar');
+  function sb(){var r=co.getBoundingClientRect();bar.classList.toggle('on',window.scrollY>500&&(r.top>window.innerHeight||r.bottom<0))}
+  window.addEventListener('scroll',sb,{passive:true});sb();
+})();
+</script>
 <script>
 (function(){
   /* ---------- configuração ---------- */
@@ -322,5 +571,6 @@ input.bad{border-color:#c23b12}
   $('voltar').onclick=function(){$('pay').hidden=true;$('f').hidden=false;$('card').scrollIntoView({behavior:'smooth',block:'start'})};
 })();
 </script>
+<script>document.getElementById('barP').textContent=document.getElementById('pNow').textContent</script>
 </body>
 </html>
