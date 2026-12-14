@@ -226,14 +226,15 @@ function tlv(id,v){return id+String(v.length).padStart(2,'0')+v}
 function crc16(s){let c=0xFFFF;for(const ch of new TextEncoder().encode(s)){c^=ch<<8;for(let i=0;i<8;i++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
 function pixPayload(v){const p=tlv('00','01')+tlv('01','12')+tlv('26',tlv('00','br.gov.bcb.pix')+tlv('01','50348258000151'))+tlv('52','0000')+tlv('53','986')+tlv('54',v.toFixed(2))+tlv('58','BR')+tlv('59','50.348.258 thomas fischer')+tlv('60','SAO PAULO')+tlv('62',tlv('05','***'))+'6304';return p+crc16(p)}
 let pixCode='';
-const CARD_LINK='https://link.infinitepay.io/thomas-fischer-341/VC1D-jKT7j6hA7n-99,90',CARD_VAL=99.9;
+const CARD_LINKS={'99.90':'https://link.infinitepay.io/thomas-fischer-341/VC1D-jKT7j6hA7n-99,90','119.00':'https://link.infinitepay.io/thomas-fischer-341/VC1D-UqLjfY0U0B-119,00','134.00':'https://link.infinitepay.io/thomas-fischer-341/VC1D-4J9TgFovR6-134,00','149.00':'https://link.infinitepay.io/thomas-fischer-341/VC1D-We5yyse9B1-149,00'};
 function qrSvg(t){const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}
 function drawPix(v){$('pixMsg').textContent='';
   if(!(v>0)){$('pixQr').innerHTML='';$('pixVal').textContent='–';pixCode='';return}
   $('pixVal').textContent=brl(v);
   const cred=pag==='Crédito';
-  if(cred&&Math.abs(v-CARD_VAL)>0.001){pixCode='';$('pixQr').innerHTML='';$('qrHint').textContent='Crédito · link da InfinitePay';
-    $('pixMsg').innerHTML='<div class="warn">O link pronto é de 1 livro (R$ 99,90). Para '+esc(brl(v))+', gere um link desse valor no app da InfinitePay e mande para a pessoa.</div>';return}
+  const CARD_LINK=CARD_LINKS[v.toFixed(2)];
+  if(cred&&!CARD_LINK){pixCode='';$('pixQr').innerHTML='';$('qrHint').textContent='Crédito · link da InfinitePay';
+    $('pixMsg').innerHTML='<div class="warn">Não tem link pronto de '+esc(brl(v))+'. Gere um link nesse valor no app da InfinitePay e mande para a pessoa.</div>';return}
   pixCode=cred?CARD_LINK:pixPayload(v);
   $('qrHint').textContent=cred?'Crédito · aponte a câmera e pague no cartão':'PIX · aponte a câmera';
   $('pixCopy').textContent=cred?'Copiar link':'Copiar código';
