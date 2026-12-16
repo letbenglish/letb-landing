@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Flashcards da Criação · Let B</title>
-<meta name="description" content="Flashcards grátis pra crianças pequenas aprenderem inglês com fotos reais: animais, plantas e as coisas da casa. Toque, ouça e repita.">
+<meta name="description" content="Flashcards grátis pra crianças pequenas aprenderem inglês com fotos reais: animais, plantas, roupas e as coisas da casa. Toque, ouça e repita.">
 <meta property="og:title" content="Flashcards da Criação · Let B">
 <meta property="og:description" content="Animais, plantas e as coisas da casa em inglês, com fotos reais e som de verdade. Grátis pros pequenos de 0 a 4 anos.">
 <meta property="og:image" content="https://letbenglish.com/light/og-vol1.jpg">
@@ -58,6 +58,17 @@ header img{height:32px;display:block}
 .acts button.main{background:var(--l);color:#fff}
 .acts button.on{background:var(--p);color:var(--d)}
 .acts svg{width:20px;height:20px}
+.use{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.use button{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:18px;background:var(--p);color:var(--d);font-weight:700;font-size:17px;line-height:1.2;max-width:88vw}
+.use button svg{width:20px;height:20px;flex-shrink:0}
+.use small{font-size:13px;color:rgba(244,242,223,.6)}
+.use .tag{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:rgba(244,242,223,.5);font-weight:700}
+.big{transition:background .35s}
+.big .ph img{transition:filter .35s}
+.big.off{background:#0b0b0a}
+.big.off .stage .ph img{filter:brightness(.22) saturate(.6)}
+.big.lit{background:radial-gradient(circle at 50% 38%,#6b5212 0%,#2b2416 45%,var(--d) 80%)}
+.big.lit .stage .ph{box-shadow:0 0 60px 10px rgba(255,186,49,.55)}
 .nav{display:flex;gap:16px;margin-top:18px}
 .nav button{width:60px;height:60px;border-radius:50%;background:rgba(244,242,223,.12);display:grid;place-items:center;color:var(--c)}
 .nav svg{width:28px;height:28px}
@@ -84,7 +95,7 @@ header img{height:32px;display:block}
 </header>
 <div class="intro">
   <h1>Flashcards da Criação</h1>
-  <p>Fotos de verdade, som de verdade. Toque num selo, ouça o nome em inglês e repita junto com a criança. Pros pequenos de 0 a 4 anos.</p>
+  <p>Fotos de verdade, som de verdade. Toque num selo, ouça o nome em inglês e repita junto com a criança. Nas coisas da casa, ela aprende também a frase de usar no dia a dia. Pros pequenos de 0 a 4 anos.</p>
 </div>
 <div class="tabs" id="tabs" role="tablist" aria-label="Categoria"></div>
 <div class="grid" id="grid"></div>
@@ -106,6 +117,11 @@ header img{height:32px;display:block}
     <button id="aSound" type="button" hidden><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="7" r="2.6"/><circle cx="4" cy="13" r="2.4"/><circle cx="20" cy="13" r="2.4"/><path d="M12 11c3 0 6 4 6 7a2.5 2.5 0 0 1-3 2.4c-1-.2-2-.6-3-.6s-2 .4-3 .6A2.5 2.5 0 0 1 6 18c0-3 3-7 6-7z"/></svg>Som de verdade</button>
     <button id="aSays" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span id="saysT">Como falam</span></button>
   </div>
+  <div class="use" id="use" hidden>
+    <span class="tag" id="useTag">Como se usa</span>
+    <button id="aUse" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4a1 1 0 0 0 1 1h3l4.3 3.6A1 1 0 0 0 13 18V6a1 1 0 0 0-1.7-.7L7 9H4a1 1 0 0 0-1 1z"/></svg><span id="useEn"></span></button>
+    <small id="usePt"></small>
+  </div>
   <div class="nav">
     <button id="prev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
     <button id="next" type="button" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
@@ -118,13 +134,17 @@ header img{height:32px;display:block}
 var A='/light/flash/a/',I='/light/flash/img/';
 var COL=['#fc5e2d','#4caa49','#284684','#ffba31'];
 var CATS=[
- ['animals','Animals','Animais',[['lion','Lion','leão','roar'],['cow','Cow','vaca','moo'],['sheep','Sheep','ovelha','baa'],['duck','Duck','pato','quack quack'],['horse','Horse','cavalo','neigh'],['owl','Owl','coruja','hoo hoo'],['frog','Frog','sapo','ribbit'],['bee','Bee','abelha','buzz'],['elephant','Elephant','elefante','toot'],['bear','Bear','urso','grrr'],['pig','Pig','porco','oink oink'],['rooster','Rooster','galo','cock-a-doodle-doo']]],
- ['plants','Plants','Plantas',[['oak','Oak tree','carvalho'],['pine','Pine tree','pinheiro'],['palm','Palm tree','coqueiro'],['bush','Bush','arbusto'],['lavender','Lavender','lavanda'],['sunflower','Sunflower','girassol'],['tulip','Tulip','tulipa'],['daisy','Daisy','margarida']]],
- ['kitchen','Kitchen','Cozinha',[['spoon','Spoon','colher'],['fork','Fork','garfo'],['knife','Knife','faca'],['plate','Plate','prato'],['cup','Cup','xícara'],['bowl','Bowl','tigela'],['pan','Pan','panela'],['fridge','Fridge','geladeira'],['drawer','Drawer','gaveta'],['stove','Stove','fogão']]],
- ['bedroom','Bedroom','Quarto',[['bed','Bed','cama'],['pillow','Pillow','travesseiro'],['blanket','Blanket','cobertor'],['lamp','Lamp','abajur'],['closet','Closet','guarda-roupa'],['teddy','Teddy bear','ursinho de pelúcia'],['window','Window','janela'],['door','Door','porta']]],
- ['bathroom','Bathroom','Banheiro',[['toothbrush','Toothbrush','escova de dente'],['toothpaste','Toothpaste','pasta de dente'],['soap','Soap','sabonete'],['towel','Towel','toalha'],['bathtub','Bathtub','banheira'],['toilet','Toilet','vaso sanitário'],['sink','Sink','pia'],['mirror','Mirror','espelho']]],
- ['house','Around the house','Pela casa',[['outlet','Outlet','tomada'],['key','Key','chave'],['lock','Lock','fechadura'],['switch','Light switch','interruptor'],['chair','Chair','cadeira'],['table','Table','mesa'],['sofa','Sofa','sofá'],['stairs','Stairs','escada']]]
+ ['farm','Farm animals','Animais da fazenda',[['cow','Cow','vaca','moo'],['sheep','Sheep','ovelha','baa'],['horse','Horse','cavalo','neigh'],['pig','Pig','porco','oink oink'],['rooster','Rooster','galo','cock-a-doodle-doo'],['hen','Hen','galinha','cluck cluck'],['duck','Duck','pato','quack quack'],['goose','Goose','ganso','honk honk'],['goat','Goat','cabra','maa'],['donkey','Donkey','burro','hee-haw']]],
+ ['wild','Wild animals','Animais selvagens',[['lion','Lion','leão','roar'],['elephant','Elephant','elefante','toot'],['giraffe','Giraffe','girafa'],['zebra','Zebra','zebra'],['monkey','Monkey','macaco','ooh ooh ah ah'],['tiger','Tiger','tigre','grrr'],['bear','Bear','urso','grrr'],['owl','Owl','coruja','hoo hoo'],['frog','Frog','sapo','ribbit'],['bee','Bee','abelha','buzz'],['penguin','Penguin','pinguim','squawk'],['dolphin','Dolphin','golfinho','eee eee']]],
+ ['pets','Pets','Bichinhos de estimação',[['dog','Dog','cachorro','woof woof'],['cat','Cat','gato','meow'],['rabbit','Rabbit','coelho'],['hamster','Hamster','hamster','squeak squeak'],['parrot','Parrot','papagaio','hello'],['fish','Fish','peixinho'],['turtle','Turtle','tartaruga'],['guineapig','Guinea pig','porquinho-da-índia','wheek wheek']]],
+ ['plants','Plants','Plantas',[['oak','Oak tree','carvalho'],['pine','Pine tree','pinheiro'],['palm','Palm tree','coqueiro'],['maple','Maple tree','bordo'],['bush','Bush','arbusto'],['fern','Fern','samambaia'],['cactus','Cactus','cacto'],['lavender','Lavender','lavanda'],['sunflower','Sunflower','girassol'],['rose','Rose','rosa'],['tulip','Tulip','tulipa'],['daisy','Daisy','margarida']]],
+ ['kitchen','Kitchen','Cozinha',[['spoon','Spoon','colher'],['fork','Fork','garfo'],['knife','Knife','faca'],['plate','Plate','prato'],['cup','Cup','xícara'],['glass','Glass','copo'],['bowl','Bowl','tigela'],['pan','Pan','panela'],['kettle','Kettle','chaleira'],['cuttingboard','Cutting board','tábua de corte'],['fridge','Fridge','geladeira'],['microwave','Microwave','micro-ondas'],['stove','Stove','fogão'],['drawer','Drawer','gaveta']]],
+ ['bedroom','Bedroom','Quarto',[['bed','Bed','cama'],['crib','Crib','berço'],['pillow','Pillow','travesseiro'],['blanket','Blanket','cobertor'],['pajamas','Pajamas','pijama'],['slippers','Slippers','chinelos'],['teddy','Teddy bear','ursinho de pelúcia'],['lamp','Lamp','abajur'],['alarmclock','Alarm clock','despertador'],['closet','Closet','guarda-roupa'],['window','Window','janela'],['door','Door','porta']]],
+ ['bathroom','Bathroom','Banheiro',[['toothbrush','Toothbrush','escova de dente'],['toothpaste','Toothpaste','pasta de dente'],['soap','Soap','sabonete'],['towel','Towel','toalha'],['shampoo','Shampoo','xampu'],['comb','Comb','pente'],['bathtub','Bathtub','banheira'],['shower','Shower','chuveiro'],['rubberduck','Rubber duck','patinho de borracha'],['toilet','Toilet','vaso sanitário'],['sink','Sink','pia'],['mirror','Mirror','espelho']]],
+ ['house','Around the house','Pela casa',[['switch','Light switch','interruptor'],['outlet','Outlet','tomada'],['key','Key','chave'],['lock','Lock','fechadura'],['chair','Chair','cadeira'],['table','Table','mesa'],['sofa','Sofa','sofá'],['rug','Rug','tapete'],['television','Television','televisão'],['remote','Remote control','controle remoto'],['bookshelf','Bookshelf','estante'],['stairs','Stairs','escada']]],
+ ['clothes','Clothes','Roupas',[['shirt','Shirt','camiseta'],['pants','Pants','calça'],['dress','Dress','vestido'],['jacket','Jacket','jaqueta'],['socks','Socks','meias'],['shoes','Shoes','sapatos'],['hat','Hat','chapéu'],['diaper','Diaper','fralda']]]
 ];
+var USE={"spoon": ["Eat with a spoon.", "Coma com a colher."], "fork": ["Eat with a fork.", "Coma com o garfo."], "knife": ["Be careful with the knife!", "Cuidado com a faca!"], "plate": ["Put the food on the plate.", "Coloque a comida no prato."], "cup": ["Drink from the cup.", "Beba na xícara."], "bowl": ["Eat your cereal from the bowl.", "Coma o cereal na tigela."], "pan": ["Daddy is cooking in the pan.", "O papai está cozinhando na panela."], "fridge": ["Close the fridge, please.", "Feche a geladeira, por favor."], "drawer": ["Open the drawer.", "Abra a gaveta."], "stove": ["Don't touch the stove, it's hot!", "Não toque no fogão, está quente!"], "glass": ["Drink a glass of water.", "Beba um copo de água."], "microwave": ["Heat it in the microwave.", "Esquente no micro-ondas."], "kettle": ["Fill the kettle with water.", "Encha a chaleira com água."], "cuttingboard": ["Cut the carrot on the cutting board.", "Corte a cenoura na tábua."], "bed": ["Time to go to bed!", "Hora de ir pra cama!"], "pillow": ["Rest your head on the pillow.", "Deite a cabeça no travesseiro."], "blanket": ["Cover up with the blanket.", "Se cubra com o cobertor."], "lamp": ["Turn on the lamp.", "Acenda o abajur."], "closet": ["Put your clothes in the closet.", "Guarde a roupa no guarda-roupa."], "teddy": ["Give your teddy bear a hug!", "Dê um abraço no ursinho!"], "window": ["Open the window.", "Abra a janela."], "door": ["Close the door, please.", "Feche a porta, por favor."], "pajamas": ["Put on your pajamas.", "Coloque o pijama."], "alarmclock": ["Wake up, it's time to get up!", "Acorda, hora de levantar!"], "slippers": ["Put on your slippers.", "Calce os chinelos."], "crib": ["The baby sleeps in the crib.", "O bebê dorme no berço."], "toothbrush": ["Brush your teeth!", "Escove os dentes!"], "toothpaste": ["Put toothpaste on your toothbrush.", "Coloque pasta na escova."], "soap": ["Wash your hands with soap.", "Lave as mãos com sabonete."], "towel": ["Dry your hands with the towel.", "Seque as mãos com a toalha."], "bathtub": ["Time for a bath!", "Hora do banho!"], "toilet": ["Flush the toilet.", "Dê a descarga."], "sink": ["Turn on the water.", "Abra a torneira."], "mirror": ["Look in the mirror!", "Olhe no espelho!"], "shampoo": ["Wash your hair.", "Lave o cabelo."], "comb": ["Comb your hair.", "Penteie o cabelo."], "rubberduck": ["Play with the rubber duck!", "Brinque com o patinho!"], "shower": ["Take a shower.", "Tome um banho."], "outlet": ["Don't touch the outlet!", "Não mexa na tomada!"], "key": ["Use the key to open the door.", "Use a chave pra abrir a porta."], "lock": ["Lock the door.", "Tranque a porta."], "switch_on": ["Turn on the light!", "Acenda a luz!"], "switch_off": ["Turn off the light!", "Apague a luz!"], "chair": ["Sit on the chair.", "Sente na cadeira."], "table": ["Help me set the table.", "Me ajude a pôr a mesa."], "sofa": ["Sit on the sofa.", "Sente no sofá."], "stairs": ["Walk up the stairs.", "Suba a escada."], "television": ["Turn on the TV.", "Ligue a TV."], "bookshelf": ["Pick a book from the bookshelf.", "Pegue um livro da estante."], "rug": ["Sit on the rug.", "Sente no tapete."], "remote": ["Press the button on the remote.", "Aperte o botão do controle."], "shirt": ["Put on your shirt.", "Vista a camiseta."], "pants": ["Put on your pants.", "Vista a calça."], "shoes": ["Put on your shoes.", "Calce os sapatos."], "socks": ["Put on your socks.", "Calce as meias."], "hat": ["Take off your hat.", "Tire o chapéu."], "jacket": ["Put on your jacket, it's cold!", "Vista a jaqueta, está frio!"], "dress": ["What a pretty dress!", "Que vestido lindo!"], "diaper": ["Time to change your diaper.", "Hora de trocar a fralda."]};
 function frame(col){var w=100,h=105,r=3.6,n=10,m=10,sx=w/n,sy=h/m,p='M0 0';
  for(var i=0;i<n;i++)p+=' L'+(i*sx+sx/2-r)+' 0 A'+r+' '+r+' 0 0 0 '+(i*sx+sx/2+r)+' 0';p+=' L'+w+' 0';
  for(i=0;i<m;i++)p+=' L'+w+' '+(i*sy+sy/2-r)+' A'+r+' '+r+' 0 0 0 '+w+' '+(i*sy+sy/2+r);p+=' L'+w+' '+h;
@@ -150,18 +170,27 @@ draw();
 /* ---------- card grande ---------- */
 var big=document.getElementById('big'),stage=document.getElementById('stage');
 function cur(){return CATS[cat][3][idx]}
-function show(auto){var it=cur(),an=CATS[cat][0]==='animals';stage.innerHTML=card(it,idx,false);
+var light=false;
+function isSw(){return cur()[0]==='switch'}
+function setUse(){var it=cur(),box=document.getElementById('use'),u;
+ if(isSw()){u=light?USE.switch_off:USE.switch_on;document.getElementById('useTag').textContent=light?'Toque pra apagar':'Toque pra acender'}
+ else{u=USE[it[0]];document.getElementById('useTag').textContent='Como se usa'}
+ box.hidden=!u;if(u){document.getElementById('useEn').textContent=u[0];document.getElementById('usePt').textContent=u[1]}}
+function setLight(){big.classList.toggle('off',isSw()&&!light);big.classList.toggle('lit',isSw()&&light)}
+function toggle(){light=!light;setLight();setUse();wig();play([A+'u_switch_'+(light?'on':'off')+'.mp3']);if(window.va)window.va('event',{name:'flash_switch'})}
+function show(auto){var it=cur(),an=!!it[3];light=false;setLight();setUse();stage.innerHTML=card(it,idx,false);
  stage.classList.remove('pop');void stage.offsetWidth;stage.classList.add('pop');
  document.getElementById('word').textContent=it[1];document.getElementById('pt').textContent=it[2];
  document.getElementById('aSound').hidden=!an;document.getElementById('aSays').hidden=!an;
  if(an)document.getElementById('saysT').textContent='“'+it[3]+'!”';
  if(auto)sayWord(true)}
 function wig(){stage.classList.remove('wig');void stage.offsetWidth;stage.classList.add('wig')}
-function sayWord(withSound){var it=cur();wig();var l=[A+'w_'+it[0]+'.mp3'];if(withSound&&CATS[cat][0]==='animals')l.push(A+'s_'+it[0]+'.mp3');play(l);if(window.va)window.va('event',{name:'flashcard',data:{card:it[0]}})}
+function sayWord(withSound){var it=cur();wig();var l=[A+'w_'+it[0]+'.mp3'];if(withSound){if(it[3])l.push(A+'s_'+it[0]+'.mp3');else if(USE[it[0]])l.push(A+'u_'+it[0]+'.mp3')}play(l);if(window.va)window.va('event',{name:'flashcard',data:{card:it[0]}})}
 function open(i){idx=i;big.hidden=false;document.body.style.overflow='hidden';show(true)}
-function close(){big.hidden=true;document.body.style.overflow='';player.pause()}
+function close(){big.hidden=true;big.classList.remove('off','lit');document.body.style.overflow='';player.pause()}
 function step(d){var L=CATS[cat][3];idx=(idx+d+L.length)%L.length;show(true)}
-document.getElementById('close').onclick=close;stage.onclick=function(){sayWord(true)};
+document.getElementById('close').onclick=close;stage.onclick=function(){if(isSw())toggle();else sayWord(true)};
+document.getElementById('aUse').onclick=function(){if(isSw())return toggle();wig();play([A+'u_'+cur()[0]+'.mp3'])};
 document.getElementById('aWord').onclick=function(){sayWord(false)};
 document.getElementById('aSound').onclick=function(){wig();play([A+'s_'+cur()[0]+'.mp3'])};
 document.getElementById('aSays').onclick=function(){wig();play([A+'p_'+cur()[0]+'.mp3'])};
