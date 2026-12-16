@@ -8,6 +8,7 @@ const nextConfig = {
   async rewrites() {
     return [
       { source: '/light', destination: '/light/loja.html' },
+      { source: '/flashcards', destination: '/light/flashcards.html' },
       // QR do flyer impresso: mesma página, origem marcada como "Flyer" na planilha.
       { source: '/flyer', destination: '/light/loja.html' },
       { source: '/caixa', destination: '/caixa/index.html' },
