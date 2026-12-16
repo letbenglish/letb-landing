@@ -155,7 +155,7 @@ function frame(col){var w=100,h=105,r=3.6,n=10,m=10,sx=w/n,sy=h/m,p='M0 0';
  for(i=n-1;i>=0;i--)p+=' L'+(i*sx+sx/2+r)+' '+h+' A'+r+' '+r+' 0 0 0 '+(i*sx+sx/2-r)+' '+h;p+=' L0 '+h;
  for(i=m-1;i>=0;i--)p+=' L0 '+(i*sy+sy/2+r)+' A'+r+' '+r+' 0 0 0 0 '+(i*sy+sy/2-r);
  return '<svg class="frame" viewBox="0 0 100 105" preserveAspectRatio="none" aria-hidden="true"><path d="'+p+' Z" fill="'+col+'"/></svg>'}
-function card(it,k,lazy){return frame(COL[k%4])+'<div class="ph"><img src="'+I+it[0]+'.jpg" alt="'+it[1]+'"'+(lazy?' loading="lazy"':'')+'></div>'}
+function card(it,k,lazy){return frame(COL[k%4])+'<div class="ph"><img src="'+I+it[0]+'.jpg?v=3" alt="'+it[1]+'"'+(lazy?' loading="lazy"':'')+'></div>'}
 
 /* ---------- áudio ---------- */
 var player=new Audio(),queue=[];
