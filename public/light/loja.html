@@ -223,6 +223,13 @@ body{background:var(--clarity)}
 @media(max-width:480px){.steps5{grid-template-columns:1fr 1fr}.st{padding:18px 16px}.st b{font-size:20px}.buy h1{font-size:44px}.cta-row .pill{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2241655233083551');
+fbq('track','PageView');
+</script>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <header class="nav"><div class="mx">
@@ -493,6 +500,17 @@ body{background:var(--clarity)}
   var brl=function(n){return 'R$ '+n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
   var promo=new Date()<PROMO_ATE, preco=promo?PRECO_PROMO:PRECO_CHEIO;
   var qtd=1, ent='envio', pag='PIX', pedido=null;
+
+  /* ---------- Meta Pixel: eventos da loja ---------- */
+  var PX_NOME='Let There B Light Volume 1', PX_ID='let-there-b-light-vol1';
+  function px(){if(window.fbq)window.fbq.apply(null,arguments)}
+  px('track','ViewContent',{content_name:PX_NOME,content_ids:[PX_ID],content_type:'product',value:preco,currency:'BRL'});
+  var pxIC=false;
+  function pxCheckout(){if(pxIC)return;pxIC=true;setTimeout(function(){px('track','InitiateCheckout',{content_name:PX_NOME,value:Math.round(preco*qtd*100)/100,currency:'BRL',num_items:qtd})},0)}
+  [].forEach.call(document.querySelectorAll('a[href="#comprar"]'),function(a){a.addEventListener('click',pxCheckout)});
+  document.getElementById('f').addEventListener('focusin',pxCheckout);
+  document.getElementById('qMenos').addEventListener('click',pxCheckout);
+  document.getElementById('qMais').addEventListener('click',pxCheckout);
 
   $('pNow').textContent=brl(preco);
   if(promo){$('pPromo').hidden=false;$('pNote').textContent='Só até hoje, 13/12 · livro + selos + certificado';}
